@@ -3,6 +3,7 @@ const PLAYABLE_GAMES = [
     slug: "banner-keep-siege",
     title: "Banner Keep",
     genre: "First-Person Medieval Siege",
+    cat: "fp",
     summary: "Featured PlayForge case study: open-world campaign map, reusable save/load checkpoints, directional longsword & heater-shield parries, gatehouse boss duel, and iron portcullis winch.",
     controls: [
       ["WASD", "Move"],
@@ -17,6 +18,7 @@ const PLAYABLE_GAMES = [
     slug: "iron-breach-fps",
     title: "Iron Breach",
     genre: "Sci-Fi Tactical FPS",
+    cat: "fp",
     summary: "First-person orbital facility breach featuring a 3D rotating planet drop map, checkpoint save/load slots, holographic ADS rifle optics, and a 12-bone Exo-Warden mech boss.",
     controls: [
       ["WASD", "Move"],
@@ -33,6 +35,7 @@ const PLAYABLE_GAMES = [
     slug: "aetherborne-sanctum",
     title: "Aetherborne Sanctum",
     genre: "First-Person Arcane Action",
+    cat: "fp",
     summary: "First-person spellblade combat across floating celestial islands with Solar-Lance projectiles, Runic Ward shield parries, crystalline light-bridges, and the winged Sanctum Archon.",
     controls: [
       ["WASD", "Move"],
@@ -47,6 +50,7 @@ const PLAYABLE_GAMES = [
     slug: "neon-drift-apex",
     title: "Neon Drift Apex",
     genre: "Urban Street Racing",
+    cat: "flight",
     summary: "High-speed cyberpunk street circuit racing with wet-asphalt planar reflections, drift slipstream scoring, nitro boost, and AI rival racers.",
     controls: [
       ["W / Up", "Accelerate"],
@@ -61,6 +65,7 @@ const PLAYABLE_GAMES = [
     slug: "starfall-dogfight",
     title: "Starfall Dogfight",
     genre: "3D Orbital Space Combat",
+    cat: "flight",
     summary: "Six-degree-of-freedom orbital fighter combat along a dreadnought reactor trench with lead-reticle plasma cannons and lock-on missiles.",
     controls: [
       ["W / S", "Throttle"],
@@ -75,6 +80,7 @@ const PLAYABLE_GAMES = [
     slug: "aether-bastion-rts",
     title: "Aether Bastion",
     genre: "3D Real-Time Strategy",
+    cat: "strategy",
     summary: "Tactical 3D real-time strategy with box-selectable mechanized squads, energy shield domes, bridge chokepoint assaults, and orbital artillery.",
     controls: [
       ["LMB Drag", "Select Units"],
@@ -88,6 +94,7 @@ const PLAYABLE_GAMES = [
     slug: "abyssal-leviathan",
     title: "Abyssal Leviathan",
     genre: "Deep-Sea Submersible Action",
+    cat: "fp",
     summary: "Underwater 3D submersible exploration and boss combat through sunken ruins with volumetric ocean caustics, sonar lock, and torpedo volleys.",
     controls: [
       ["WASD", "Maneuver Submersible"],
@@ -101,6 +108,7 @@ const PLAYABLE_GAMES = [
     slug: "mecha-core-overdrive",
     title: "Mecha Core Overdrive",
     genre: "3D Armored Mecha Action",
+    cat: "flight",
     summary: "High-mobility 3D armored mecha combat featuring thruster dash-strafing, multi-target missile salvos, and high-energy thermal beam duels.",
     controls: [
       ["WASD", "Thruster Strafe"],
@@ -115,6 +123,7 @@ const PLAYABLE_GAMES = [
     slug: "rift-citadel-defense",
     title: "Rift Citadel",
     genre: "3D Arcane Tower Defense",
+    cat: "strategy",
     summary: "3D citadel defense against crystalline monster waves using chain-lightning pylons, frost obelisks, artillery spires, and reactor abilities.",
     controls: [
       ["LMB", "Select Pad & Build Tower"],
@@ -127,6 +136,7 @@ const PLAYABLE_GAMES = [
     slug: "skyborne-sanctum",
     title: "Skyborne Sanctum",
     genre: "3D Dragon Aerial Combat",
+    cat: "flight",
     summary: "Aerial dragon-rider combat across suspended sky sanctuaries with wing-banking flight physics and breath-fire bombardments.",
     controls: [
       ["WASD", "Fly & Bank"],
@@ -138,10 +148,95 @@ const PLAYABLE_GAMES = [
   }
 ];
 
+const CHART_MODES = {
+  efficiency: {
+    note: "GameCraft-Bench (45 tasks, DeepSeek-V4.1-Flash). A single pass of PlayRoute (3B-active selector, 0.06% trainable gates) beats 3-round Claude Code while cutting acceptance verification tokens by 27.5%.",
+    bars: [
+      { label: "PlayRoute (1 Pass, 0.06% Gates)", score: 83.98, sub: "66.7M verify (-20.3%)", color: "#2e5aa8", ours: true },
+      { label: "PlayForge / ReWire (Multi-Round)", score: 83.35, sub: "Zero regressions", color: "#1c8257", ours: true },
+      { label: "Claude Code (3-Round Loop)", score: 79.69, sub: "Multi-round retries", color: "#7f92b0", ours: false },
+      { label: "HoH (Multi-Role Prompting)", score: 79.27, sub: "Static roles", color: "#95a5bf", ours: false },
+      { label: "Claude Code + Raw Video", score: 72.23, sub: "Unguided browsing", color: "#a9b7cd", ours: false },
+      { label: "HarnessPro (Offline Tuned)", score: 72.10, sub: "Frozen harness", color: "#b9c5d8", ours: false }
+    ]
+  },
+  deepseek: {
+    note: "Multi-round GameCraft-Bench dimensions on DeepSeek-V4.1-Flash-1017. Largest margin (+6.80) appears in Functional Visuals.",
+    bars: [
+      { label: "PlayForge / ReWire (Ours)", score: 83.35, sub: "Visuals 80.09 | Mech 92.97", color: "#2e5aa8", ours: true },
+      { label: "Claude Code (3 Rounds)", score: 79.69, sub: "Visuals 73.29 | Mech 89.28", color: "#7f92b0", ours: false },
+      { label: "OpenGame", score: 72.20, sub: "Visuals 65.86 | Mech 81.65", color: "#95a5bf", ours: false },
+      { label: "HarnessPro", score: 70.48, sub: "Visuals 63.66 | Mech 82.08", color: "#a9b7cd", ours: false },
+      { label: "GCA", score: 67.26, sub: "Visuals 62.25 | Mech 78.03", color: "#b9c5d8", ours: false }
+    ]
+  },
+  qwen: {
+    note: "Multi-round GameCraft-Bench dimensions on Qwen3.8-max (+4.47 overall and +5.85 Functional Visuals over strongest baseline).",
+    bars: [
+      { label: "PlayForge / ReWire (Ours)", score: 77.98, sub: "Visuals 72.37 | Depth 72.93", color: "#1c8257", ours: true },
+      { label: "OpenGame", score: 73.51, sub: "Visuals 66.52 | Depth 67.43", color: "#7f92b0", ours: false },
+      { label: "Claude Code (3 Rounds)", score: 68.13, sub: "Visuals 61.88 | Depth 63.66", color: "#95a5bf", ours: false },
+      { label: "HarnessPro", score: 61.05, sub: "Visuals 55.67 | Depth 57.69", color: "#a9b7cd", ours: false },
+      { label: "GCA", score: 57.76, sub: "Visuals 47.72 | Depth 50.11", color: "#b9c5d8", ours: false }
+    ]
+  }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Subtle Interactive 3D Blueprint Hero Canvas
+  const meshCanvas = document.getElementById("hero-mesh");
+  if (meshCanvas) {
+    const ctx = meshCanvas.getContext("2d");
+    let w = 0, h = 0, t = 0;
+    const resize = () => {
+      const r = meshCanvas.parentElement.getBoundingClientRect();
+      w = meshCanvas.width = Math.max(320, Math.floor(r.width));
+      h = meshCanvas.height = Math.max(240, Math.floor(r.height));
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const nodes = Array.from({ length: 26 }, (_, i) => ({
+      x: ((i * 137) % 100) / 100,
+      y: ((i * 251) % 100) / 100,
+      vx: ((i % 2 === 0 ? 1 : -1) * (0.00012 + (i % 5) * 0.00003)),
+      vy: ((i % 3 === 0 ? 1 : -1) * (0.00010 + (i % 4) * 0.00003))
+    }));
+    function drawMesh() {
+      t += 1;
+      ctx.clearRect(0, 0, w, h);
+      nodes.forEach((n) => {
+        n.x = (n.x + n.vx + 1) % 1;
+        n.y = (n.y + n.vy + 1) % 1;
+      });
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = (nodes[i].x - nodes[j].x) * w;
+          const dy = (nodes[i].y - nodes[j].y) * h;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 190) {
+            ctx.strokeStyle = `rgba(46, 90, 168, ${(1 - dist / 190) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x * w, nodes[i].y * h);
+            ctx.lineTo(nodes[j].x * w, nodes[j].y * h);
+            ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach((n) => {
+        ctx.fillStyle = "rgba(46, 90, 168, 0.24)";
+        ctx.beginPath();
+        ctx.arc(n.x * w, n.y * h, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(drawMesh);
+    }
+    requestAnimationFrame(drawMesh);
+  }
+
   // 1. Main Demo Video Chapter Seeking
   const mainVideo = document.getElementById("main-demo-video");
-  const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+  const chapterBtns = Array.from(document.querySelectorAll(".video-chapter-btn"));
 
   chapterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -159,13 +254,53 @@ document.addEventListener("DOMContentLoaded", () => {
       const cur = mainVideo.currentTime;
       let activeIdx = 0;
       chapterBtns.forEach((btn, idx) => {
-        if (cur >= parseFloat(btn.dataset.seek || "0") - 0.2) activeIdx = idx;
+        if (cur >= parseFloat(btn.dataset.seek || "0") - 0.25) activeIdx = idx;
       });
       chapterBtns.forEach((b, idx) => b.classList.toggle("active", idx === activeIdx));
     });
   }
 
-  // 2. Interactive 10-Game Browser Arcade
+  // 2. Interactive SVG Quality & Token Efficiency Chart
+  const chartBox = document.getElementById("interactive-svg-chart");
+  const chartNote = document.getElementById("interactive-chart-note");
+  const chartTabBtns = Array.from(document.querySelectorAll("[data-chart-mode]"));
+
+  function renderSvgChart(modeKey) {
+    const spec = CHART_MODES[modeKey];
+    if (!spec || !chartBox) return;
+    const rows = spec.bars;
+    const svgH = rows.length * 48 + 20;
+    const minScore = 50;
+    const maxScore = 90;
+    let svg = `<svg viewBox="0 0 520 ${svgH}" width="100%" height="${svgH}" role="img" aria-label="PlayForge benchmark comparison chart">`;
+    rows.forEach((r, idx) => {
+      const y = 14 + idx * 48;
+      const pct = Math.max(0.08, Math.min(1, (r.score - minScore) / (maxScore - minScore)));
+      const barW = Math.round(pct * 228);
+      const weight = r.ours ? "700" : "500";
+      const labelCol = r.ours ? "#14223c" : "#4b5b75";
+      svg += `
+        <text x="4" y="${y + 15}" font-size="12.5" font-weight="${weight}" fill="${labelCol}">${r.label}</text>
+        <text x="4" y="${y + 31}" font-size="10.5" fill="#6b7c96">${r.sub}</text>
+        <rect x="236" y="${y + 6}" width="232" height="22" rx="6" fill="#eef3fa" />
+        <rect x="236" y="${y + 6}" width="${barW}" height="22" rx="6" fill="${r.color}" />
+        <text x="514" y="${y + 22}" font-size="13" font-weight="700" fill="${labelCol}" text-anchor="end">${r.score.toFixed(2)}</text>
+      `;
+    });
+    svg += `</svg>`;
+    chartBox.innerHTML = svg;
+    if (chartNote) chartNote.textContent = spec.note;
+  }
+
+  chartTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chartTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderSvgChart(btn.dataset.chartMode);
+    });
+  });
+  renderSvgChart("efficiency");
+
+  // 3. Interactive 10-Game Browser Arcade + Genre Filter
   const gridEl = document.getElementById("game-selector-grid");
   const stageEl = document.getElementById("game-stage");
   const overlayEl = document.getElementById("game-poster-overlay");
@@ -179,22 +314,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const stopBtn = document.getElementById("stop-game-btn");
   const fullscreenBtn = document.getElementById("fullscreen-game-btn");
   const newtabLink = document.getElementById("newtab-game-link");
+  const filterBtns = Array.from(document.querySelectorAll("[data-game-filter]"));
 
   let currentIdx = 0;
   let liveIframe = null;
 
-  function gameUrl(slug) {
-    return `./games/${slug}/index.html`;
-  }
-
-  function thumbUrl(slug) {
-    return `./assets/games/${slug}.jpg`;
-  }
+  const gameUrl = (slug) => `./games/${slug}/index.html`;
+  const thumbUrl = (slug) => `./assets/games/${slug}.jpg`;
 
   function destroyIframe() {
-    if (document.pointerLockElement) {
-      document.exitPointerLock?.();
-    }
+    if (document.pointerLockElement) document.exitPointerLock?.();
     if (liveIframe) {
       liveIframe.src = "about:blank";
       liveIframe.remove();
@@ -207,10 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function mountIframe(slug) {
     destroyIframe();
-    // Pause main demo video so audio tracks don't overlap
-    if (mainVideo && !mainVideo.paused) {
-      mainVideo.pause();
-    }
+    if (mainVideo && !mainVideo.paused) mainVideo.pause();
     const iframe = document.createElement("iframe");
     iframe.src = gameUrl(slug);
     iframe.title = `${PLAYABLE_GAMES[currentIdx].title} Live Playable 3D Game`;
@@ -221,9 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overlayEl.hidden = true;
     reloadBtn.disabled = false;
     stopBtn.disabled = false;
-    iframe.addEventListener("load", () => {
-      iframe.focus();
-    });
+    iframe.addEventListener("load", () => iframe.focus());
   }
 
   function selectGame(idx, autoLaunch = false) {
@@ -248,16 +372,14 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.toggle("selected", bIdx === idx);
     });
 
-    if (autoLaunch) {
-      mountIframe(g.slug);
-    } else {
-      destroyIframe();
-    }
+    if (autoLaunch) mountIframe(g.slug);
+    else destroyIframe();
   }
 
   PLAYABLE_GAMES.forEach((g, idx) => {
     const tile = document.createElement("button");
     tile.type = "button";
+    tile.dataset.cat = g.cat;
     tile.className = "game-tile" + (idx === 0 ? " selected" : "");
     tile.innerHTML = `
       <div class="game-tile-thumb">
@@ -273,70 +395,73 @@ document.addEventListener("DOMContentLoaded", () => {
     gridEl.appendChild(tile);
   });
 
-  launchBtn.addEventListener("click", () => {
-    mountIframe(PLAYABLE_GAMES[currentIdx].slug);
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.gameFilter;
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      Array.from(gridEl.children).forEach((tile) => {
+        tile.hidden = cat !== "all" && tile.dataset.cat !== cat;
+      });
+    });
   });
 
-  reloadBtn.addEventListener("click", () => {
-    if (liveIframe) mountIframe(PLAYABLE_GAMES[currentIdx].slug);
-  });
-
-  stopBtn.addEventListener("click", () => {
-    destroyIframe();
-  });
-
+  launchBtn.addEventListener("click", () => mountIframe(PLAYABLE_GAMES[currentIdx].slug));
+  reloadBtn.addEventListener("click", () => { if (liveIframe) mountIframe(PLAYABLE_GAMES[currentIdx].slug); });
+  stopBtn.addEventListener("click", () => destroyIframe());
   fullscreenBtn.addEventListener("click", () => {
-    if (!liveIframe) {
-      mountIframe(PLAYABLE_GAMES[currentIdx].slug);
-    }
+    if (!liveIframe) mountIframe(PLAYABLE_GAMES[currentIdx].slug);
     const target = liveIframe || stageEl;
     if (target.requestFullscreen) target.requestFullscreen();
   });
 
   selectGame(0, false);
 
-  // 3. Synchronized Same-Checkpoint Before/After Replay Controls
+  // 4. Same-Checkpoint Replay Video vs Impact Keyframe Inspector
   const vidBefore = document.getElementById("replay-before-video");
   const vidAfter = document.getElementById("replay-after-video");
   const syncBtn = document.getElementById("replay-sync-btn");
-  const toggleReplayBtn = document.getElementById("replay-toggle-btn");
+  const modeVideoBtn = document.getElementById("replay-mode-video");
+  const modeKeyframeBtn = document.getElementById("replay-mode-keyframe");
+  const pairVideo = document.getElementById("replay-video-pair");
+  const pairKeyframe = document.getElementById("replay-keyframe-pair");
 
-  if (vidBefore && vidAfter && syncBtn && toggleReplayBtn) {
+  if (modeVideoBtn && modeKeyframeBtn && pairVideo && pairKeyframe) {
+    modeVideoBtn.addEventListener("click", () => {
+      modeVideoBtn.classList.add("active");
+      modeKeyframeBtn.classList.remove("active");
+      pairVideo.hidden = false;
+      pairKeyframe.hidden = true;
+    });
+    modeKeyframeBtn.addEventListener("click", () => {
+      modeKeyframeBtn.classList.add("active");
+      modeVideoBtn.classList.remove("active");
+      pairKeyframe.hidden = false;
+      pairVideo.hidden = true;
+    });
+  }
+
+  if (vidBefore && vidAfter && syncBtn) {
     syncBtn.addEventListener("click", () => {
+      modeVideoBtn?.click();
       vidBefore.currentTime = 0;
       vidAfter.currentTime = 0;
       vidBefore.play().catch(() => {});
       vidAfter.play().catch(() => {});
-      toggleReplayBtn.textContent = "Pause Comparison";
-    });
-    toggleReplayBtn.addEventListener("click", () => {
-      if (vidBefore.paused) {
-        vidAfter.currentTime = vidBefore.currentTime;
-        vidBefore.play().catch(() => {});
-        vidAfter.play().catch(() => {});
-        toggleReplayBtn.textContent = "Pause Comparison";
-      } else {
-        vidBefore.pause();
-        vidAfter.pause();
-        toggleReplayBtn.textContent = "Resume Comparison";
-      }
     });
   }
 
-  // 4. Evaluation Table Tabs
+  // 5. Evaluation Table Tabs
   const evalBtns = Array.from(document.querySelectorAll("[data-eval-tab]"));
   const evalPanels = Array.from(document.querySelectorAll("[data-eval-panel]"));
   evalBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.evalTab;
       evalBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      evalPanels.forEach((p) => {
-        p.hidden = p.dataset.evalPanel !== target;
-      });
+      evalPanels.forEach((p) => { p.hidden = p.dataset.evalPanel !== target; });
     });
   });
 
-  // 5. Figure Click-to-Enlarge Lightbox
+  // 6. Figure Lightbox
   const dialog = document.getElementById("figure-lightbox");
   const dialogImg = document.getElementById("lightbox-img");
   const dialogTitle = document.getElementById("lightbox-title");
@@ -355,12 +480,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (dialog && dialogClose) {
     dialogClose.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close();
-    });
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   }
 
-  // 6. Copy BibTeX Button
+  // 7. Copy BibTeX
   const copyBibBtn = document.getElementById("copy-bibtex-btn");
   const bibCode = document.getElementById("bibtex-code");
   if (copyBibBtn && bibCode) {
@@ -369,10 +492,54 @@ document.addEventListener("DOMContentLoaded", () => {
         await navigator.clipboard.writeText(bibCode.textContent.trim());
         const orig = copyBibBtn.textContent;
         copyBibBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyBibBtn.textContent = orig;
-        }, 1800);
+        setTimeout(() => { copyBibBtn.textContent = orig; }, 1800);
       } catch {}
     });
   }
+
+  // 8. Conference Slide-Deck Presentation Mode
+  const slides = Array.from(document.querySelectorAll(".deck-slide"));
+  const presentBtn = document.getElementById("present-mode-btn");
+  const deckBar = document.getElementById("deck-bar");
+  const deckIdxEl = document.getElementById("deck-i");
+  const deckTotEl = document.getElementById("deck-n");
+  const deckTitleEl = document.getElementById("deck-title");
+  const deckFillEl = document.getElementById("deck-fill");
+  const deckPrev = document.getElementById("deck-prev");
+  const deckNext = document.getElementById("deck-next");
+  const deckExit = document.getElementById("deck-exit");
+  let slideIdx = 0;
+
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle("active-slide", i === slideIdx));
+    if (deckIdxEl) deckIdxEl.textContent = String(slideIdx + 1);
+    if (deckTotEl) deckTotEl.textContent = String(slides.length);
+    if (deckTitleEl) deckTitleEl.textContent = slides[slideIdx]?.dataset.slideTitle || "";
+    if (deckFillEl) deckFillEl.style.width = `${((slideIdx + 1) / slides.length) * 100}%`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setPresentMode(on) {
+    document.body.classList.toggle("present-mode", on);
+    if (deckBar) deckBar.hidden = !on;
+    if (on) updateSlide();
+  }
+
+  presentBtn?.addEventListener("click", () => setPresentMode(!document.body.classList.contains("present-mode")));
+  deckPrev?.addEventListener("click", () => { slideIdx = (slideIdx - 1 + slides.length) % slides.length; updateSlide(); });
+  deckNext?.addEventListener("click", () => { slideIdx = (slideIdx + 1) % slides.length; updateSlide(); });
+  deckExit?.addEventListener("click", () => setPresentMode(false));
+
+  window.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("present-mode") || liveIframe) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") {
+      slideIdx = Math.min(slides.length - 1, slideIdx + 1);
+      updateSlide();
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      slideIdx = Math.max(0, slideIdx - 1);
+      updateSlide();
+    } else if (e.key === "Escape") {
+      setPresentMode(false);
+    }
+  });
 });
