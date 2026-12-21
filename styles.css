@@ -985,7 +985,7 @@ table.academic-table {
 /* Closing BibTeX + QR Cards Grid */
 .close-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: minmax(0, 1fr) 368px;
   gap: 20px;
   align-items: stretch;
 }
@@ -1004,7 +1004,7 @@ pre.bibtex {
   background: #141e30;
   color: #e6eefc;
   font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.55;
   overflow-x: auto;
 }
@@ -1021,7 +1021,7 @@ pre.bibtex {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 18px 14px;
+  padding: 18px 12px;
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1036,8 +1036,11 @@ pre.bibtex {
 }
 
 .qr-card img {
-  width: 124px;
-  height: 124px;
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex-shrink: 0;
   margin-bottom: 10px;
   border-radius: 8px;
 }
@@ -1049,8 +1052,9 @@ pre.bibtex {
 
 .qr-card span {
   color: var(--ink-muted);
-  font-size: 0.8rem;
-  margin-top: 2px;
+  font-size: 0.77rem;
+  margin-top: 3px;
+  word-break: break-word;
 }
 
 .site-footer {
