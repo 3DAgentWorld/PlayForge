@@ -1,31 +1,52 @@
 # PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation
 
-**Zheng Zhang¹'*, Qi Chai¹'*, Yibo Gu¹'⁴, Yezhang Huang³, Lu Yang¹, Zixun Sun², [Hao Wang](https://wanghao.tech/)¹'†**
+**Zheng Zhang¹'\*, Qi Chai¹'\*, Yibo Gu¹'⁴, Yezhang Huang³, Lu Yang¹, Zixun Sun², [Hao Wang](https://wanghao.tech/)¹'†**
 
 ¹ The Hong Kong University of Science and Technology (Guangzhou) &nbsp;&nbsp; ² Tencent &nbsp;&nbsp; ³ Shenzhen University &nbsp;&nbsp; ⁴ Nanjing University  
 *\* Equal contribution &nbsp;&nbsp; † Corresponding author*
 
-[![Project Page](https://img.shields.io/badge/Project_Page-Voiced_Demo_%26_Playable_3D_Games-2e5aa8?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/)
-[![Play 3D Games](https://img.shields.io/badge/Play_Online-10_Interactive_3D_Web_Games-1c8257?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/#playable-games)
-
----
+[![Project Page](https://img.shields.io/badge/Project_Page-Demo_%26_Playable_3D_Games-2e5aa8?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/)
+[![Play Online](https://img.shields.io/badge/Play_Online-3D_Web_Games-1c8257?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/#playable-games)
 
 ![PlayForge Showcase](assets/hero_showcase.png)
 
-## Highlights
+Official repository for **PlayForge**, unifying online MoE router training for diagnostic frame selection (**PlayRoute**) and replay-rewarded review graph topology optimization (**ReWire**).
 
-- **Lightweight Online Test-Time Training vs. Brute-Force Agent Loops**: Rather than feeding long playtest recordings into costly multi-round frontier coding sessions, **PlayForge** offloads diagnostic frame routing to a **3B-active local sparse MoE selector** (**PlayRoute**, updating only **0.06%** router gate weights online) and optimizes a learnable multimodal review DAG (**ReWire**).
-- **Higher Quality with 27.5% Fewer Verification Tokens**: On GameCraft-Bench (45 tasks), a single verification pass of **PlayRoute** (**83.98**) surpasses three rounds of unguided agentic self-refinement (**79.69**) while cutting acceptance verification call tokens by **27.5%** and multimodal verification traffic by **20.3%**.
-- **Zero-Regression 2D & 3D Generalization**: Replay-rewarded topology optimization in **ReWire** leads across both DeepSeek and Qwen backbones and scales cleanly with **GPT-6.2-Astra** to build and refine playable 3D browser games across diverse genres.
+![PlayForge Pipeline](assets/playforge_pipeline.png)
 
-![PlayForge Architecture](assets/playforge_pipeline.png)
+## Structure
 
-## Live Project Page & Playable 3D Games
+```text
+PlayForge/
+├── playroute/          # Stage II: Online MoE router training for frame selection
+└── rewire/             # Stage I & III: Construction, attributed review DAGs & replay-rewarded topology optimization
+```
 
-Visit our interactive project page to watch the voiced video demonstration, inspect the same-checkpoint mesh-clipping repair, and **play 10 generated 3D WebGL games directly in your browser**:
+## Usage (`rewire/`)
 
-- **Project Page & Voiced Demo**: https://3dagentworld.github.io/PlayForge/
-- **Playable 3D Browser Arcade**: https://3dagentworld.github.io/PlayForge/#playable-games
+Start the local evaluation gateway and campaign controller, or execute a single task worker:
+
+```bash
+cd rewire
+export PLAYFORGE_ROOT=/path/to/workspace
+export GAMECRAFT_BENCH_DIR=/path/to/gamecraft-bench
+export PLAYFORGE_API_KEY=your_api_key
+
+python campaign.py prepare
+python campaign.py start
+python job_worker.py ds1017-rewire--<task_id>
+```
+
+Main workflow arms (`arm` field in `job.json`):
+- `h0`: Stage I play-guided construction.
+- `rewire`: Replay-rewarded review topology optimization on recursive anchor $g^*$.
+- `rw_on_g0` / `rw_notargets` / `rw_random_g0` / `rw_text` / `rw_report`: Topology and directive ablations.
+
+Run unit tests:
+
+```bash
+cd rewire && python -m unittest test_graph.py test_outcome.py test_rewire.py
+```
 
 ## Citation
 
