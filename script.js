@@ -4,7 +4,7 @@ const PLAYABLE_GAMES = [
     title: "Banner Keep",
     genre: "First-Person Medieval Siege",
     cat: "fp",
-    summary: "Featured PlayForge case study: open-world campaign map, reusable save/load checkpoints, directional longsword & heater-shield parries, gatehouse boss duel, and iron portcullis winch.",
+    summary: "First-person medieval siege with campaign checkpoints, directional longsword & shield combat, and gatehouse winch.",
     controls: [
       ["WASD", "Move"],
       ["Mouse", "Look & Slash Direction"],

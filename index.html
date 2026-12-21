@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation</title>
-  <meta name="description" content="PlayForge couples lightweight 3B-active online MoE router training (0.06% gates) with replay-rewarded review topology optimization, cutting verification tokens by 27.5% across 2D and 3D game creation.">
+  <meta name="description" content="PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation.">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -79,21 +79,6 @@
               BibTeX
             </a>
           </div>
-
-          <div class="metric-strip">
-            <div class="metric-card">
-              <div class="metric-val">0.06% Gates (3B Active)</div>
-              <div class="metric-desc"><strong>PlayRoute Online Router Training:</strong> updates lightweight MoE routing gates from agent inspection traces while keeping vision experts frozen.</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-val">&minus;27.5% Verify Tokens</div>
-              <div class="metric-desc"><strong>Higher Quality, Far Less Compute:</strong> a single verification pass surpasses 3-round unguided agentic loops while cutting multimodal traffic by 20.3%.</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-val">Zero Feature Regression</div>
-              <div class="metric-desc"><strong>ReWire Topology Optimization:</strong> adapts multimodal review DAGs under dual-order replay rewards, scaling with GPT-6.2-Astra to 3D worlds.</div>
-            </div>
-          </div>
         </section>
       </div>
 
@@ -143,10 +128,10 @@
           <div id="game-poster-overlay" class="game-poster-overlay" style="background-image: url('./assets/games/banner-keep-siege.jpg');">
             <div class="poster-launch-box">
               <h4 id="overlay-game-title">Banner Keep</h4>
-              <p id="overlay-game-desc">Featured PlayForge case study: open-world campaign map, reusable save/load checkpoints, directional longsword &amp; heater-shield parries, gatehouse boss duel, and iron portcullis winch.</p>
+              <p id="overlay-game-desc">First-person medieval siege with campaign checkpoints, directional longsword &amp; shield combat, and gatehouse winch.</p>
               <button type="button" id="launch-game-btn" class="launch-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Launch Live 3D Game in Browser
+                Launch Live 3D Game
               </button>
             </div>
           </div>
@@ -158,9 +143,9 @@
         </div>
 
         <div class="filter-bar">
-          <span style="font-weight:700;color:var(--ink-dark);font-size:0.95rem;">Select a Generated 3D Game:</span>
+          <span style="font-weight:700;color:var(--ink-dark);font-size:0.95rem;">Worlds:</span>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="chapter-btn active" data-game-filter="all">All 10 Worlds</button>
+            <button type="button" class="chapter-btn active" data-game-filter="all">All (10)</button>
             <button type="button" class="chapter-btn" data-game-filter="fp">First-Person &amp; Submersible</button>
             <button type="button" class="chapter-btn" data-game-filter="flight">Racing, Flight &amp; Mecha</button>
             <button type="button" class="chapter-btn" data-game-filter="strategy">Strategy &amp; Defense</button>
@@ -171,131 +156,72 @@
       </div>
     </section>
 
-    <!-- Slide 3: Overview, Efficiency Chart & Closed-Loop Architecture -->
-    <section id="overview" class="section container deck-slide" data-slide-title="Efficiency & Closed-Loop Architecture">
+    <!-- Slide 3: Overview & Architecture -->
+    <section id="overview" class="section container deck-slide" data-slide-title="Overview & Architecture">
       <div class="section-heading">
-        <h2>Lightweight Test-Time Training vs. Brute-Force Agent Loops</h2>
+        <h2>Overview</h2>
       </div>
       <div class="card prose">
-        <div class="overview-split">
-          <div>
-            <p>
-              Existing game creation pipelines rely on static multi-agent prompts with frozen visual perception and fixed review sequences. On an unseen 3D or 2D game, even frontier coding loops struggle to spot sub-second visual defects inside long playtest recordings without burning massive token budgets, and frequently break working mechanics during blind multi-round edits.
-            </p>
-            <p>
-              <strong>PlayForge</strong> replaces brute-force video prompting with task-local <strong>online test-time training</strong>. Offloading video inspection to a <strong>3B-active local sparse MoE selector</strong> that trains only <strong>0.06%</strong> internal router gates online (<strong>PlayRoute</strong>), and adapting a learnable multimodal review graph from dual-order gameplay replays (<strong>ReWire</strong>), PlayForge surpasses three rounds of unguided agentic refinement within a single verification pass while cutting acceptance verification tokens by <strong>27.5%</strong>.
-            </p>
-          </div>
-
-          <div class="chart-panel">
-            <div class="chart-head">
-              <strong>Quality &amp; Token Efficiency</strong>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="chapter-btn active" data-chart-mode="efficiency">1-Pass Efficiency</button>
-                <button type="button" class="chapter-btn" data-chart-mode="deepseek">DeepSeek</button>
-                <button type="button" class="chapter-btn" data-chart-mode="qwen">Qwen</button>
-              </div>
-            </div>
-            <div id="interactive-svg-chart" class="chart-svg-box"></div>
-            <p id="interactive-chart-note" class="chart-note"></p>
-          </div>
-        </div>
+        <p style="margin-top:0;">
+          <strong>PlayForge</strong> couples online MoE router training for diagnostic frame selection (<strong>PlayRoute</strong>) with replay-rewarded review graph topology optimization (<strong>ReWire</strong>) for closed-loop 2D and 3D game creation.
+        </p>
 
         <div class="figure-block">
           <div class="zoomable-fig" data-title="PlayForge Closed-Loop Test-Time Training Architecture">
-            <img src="assets/figures/playforge_pipeline.png" alt="PlayForge Architecture: World and Asset Construction, PlayRoute Router Training, and ReWire Topology Optimization" loading="lazy">
+            <img src="assets/figures/playforge_pipeline.png" alt="PlayForge Architecture" loading="lazy">
           </div>
           <p class="fig-caption">
-            <strong>PlayForge architecture.</strong> Stage I synthesizes 3D assets, shaders, and an initial playable build. Stage II (<strong>PlayRoute: Router Training</strong>) updates 0.06% MoE router gates online from agent inspection traces. Stage III (<strong>ReWire: Topology Optimization</strong>) optimizes the multimodal review graph under dual-order gameplay replay rewards. <em>Click any figure to enlarge.</em>
+            <strong>PlayForge pipeline:</strong> asset and world construction, online frame-selection router training, and replay-rewarded review graph repair.
           </p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="academic-table">
-            <thead>
-              <tr>
-                <th>Pipeline Stage</th>
-                <th>Core Responsibility</th>
-                <th>Trainable Representation</th>
-                <th>Online Training Signal and Guard</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>World Construction (Stage I)</strong></td>
-                <td>Specification, 2D/3D assets, rigged meshes, shaders, starting game</td>
-                <td>In-context project files</td>
-                <td>Automated input probe and initial playtest verification</td>
-              </tr>
-              <tr>
-                <td><strong>PlayRoute: Router Training (Stage II)</strong></td>
-                <td>Online MoE routing for diagnostic frame selection</td>
-                <td>Local MoE router gates (0.06% weights)</td>
-                <td>Calibrated preference loss from agent zoom/cite traces within trust region</td>
-              </tr>
-              <tr>
-                <td><strong>ReWire: Topology Optimization (Stage III)</strong></td>
-                <td>Graph-routed multimodal diagnosis and targeted repair</td>
-                <td>Review graph topology and Python tools</td>
-                <td>Dual-order gameplay replay reward enforcing zero feature regression</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
 
-    <!-- Slide 4: Technical Contributions (PlayRoute Router Training & ReWire Topology Optimization) -->
-    <section id="method" class="section container deck-slide" data-slide-title="Router Training & Topology Optimization">
+    <!-- Slide 4: Method (PlayRoute & ReWire) -->
+    <section id="method" class="section container deck-slide" data-slide-title="PlayRoute & ReWire">
       <div class="section-heading">
-        <h2>Core Technical Contributions</h2>
+        <h2>Method</h2>
       </div>
       <div class="method-grid">
         <div class="card method-card prose">
           <h3>PlayRoute: Online MoE Router Training</h3>
           <p>
-            Long playtest streams are dominated by navigation while decisive collision or UI faults last under a second. PlayRoute pairs the coding agent with a local <strong>3B-active sparse MoE selector</strong> (Qwen3.6-35B-A3B), scoring view-matched <em>detail</em>, <em>transition</em>, and <em>overview</em> units independently at native resolution and halting early via marginal utility deduplication. Completed agent zoom-ins and citations form implicit preference pairs that update only <strong>0.06%</strong> FP32 router gates inside a trust region, cutting acceptance verification tokens by <strong>27.5%</strong> and multimodal traffic by <strong>20.3%</strong>.
+            Scores candidate playtest frames on a local sparse MoE selector and updates lightweight router gates online from agent inspection traces.
           </p>
           <div class="figure-block">
-            <div class="zoomable-fig" data-title="PlayRoute: Online MoE Router Training Workflow">
-              <img src="assets/figures/playroute_method.png" alt="PlayRoute online MoE router training workflow" loading="lazy">
+            <div class="zoomable-fig" data-title="PlayRoute: Online MoE Router Training">
+              <img src="assets/figures/playroute_method.png" alt="PlayRoute online MoE router training" loading="lazy">
             </div>
-            <p class="fig-caption">
-              <strong>Online router training cycle in PlayRoute.</strong> Agent zoom and citation traces train 0.06% MoE router gates within each game task and reset cleanly afterward.
-            </p>
           </div>
         </div>
 
         <div class="card method-card prose">
-          <h3>ReWire: Replay-Rewarded Topology Optimization</h3>
+          <h3>ReWire: Review Topology Optimization</h3>
           <p>
-            Silent 3D spatial defects&mdash;such as an enemy blade passing straight through a solid wooden shield with zero console errors&mdash;cannot be caught by text logs or fixed single-node critics. ReWire represents multi-agent review as a learnable attributed DAG whose edges control modality routing and whose node directives separate target defects from verified features that must be preserved. Using per-requirement dual-order replay rewards, the Reviser adapts graph topology and synthesizes local Python geometry checks, accepting repairs only when zero working features regress.
+            Routes multimodal playtest evidence across a learnable review DAG and updates graph edges and preservation guards from dual-order replay outcomes.
           </p>
           <div class="figure-block">
-            <div class="zoomable-fig" data-title="ReWire: Replay-Rewarded Review Topology Optimization">
-              <img src="assets/figures/review_graph_revision.png" alt="ReWire replay-rewarded review graph topology optimization" loading="lazy">
+            <div class="zoomable-fig" data-title="ReWire: Review Topology Optimization">
+              <img src="assets/figures/review_graph_revision.png" alt="ReWire review graph topology optimization" loading="lazy">
             </div>
-            <p class="fig-caption">
-              <strong>Topology optimization in ReWire.</strong> Replay comparisons guide cross-modal edge updates and lock verified mechanics into preservation guards before code repair.
-            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 5: Non-Gamer Friendly Defect Keyframe & Same-Checkpoint Replay Inspector -->
-    <section id="replay" class="section container deck-slide" data-slide-title="Same-Checkpoint Clipping vs. Parry Inspector">
+    <!-- Slide 5: Same-Checkpoint Replay Inspector -->
+    <section id="replay" class="section container deck-slide" data-slide-title="Same-Checkpoint Replay">
       <div class="section-heading">
-        <h2>Same-Checkpoint Defect Localization and Replay Verification</h2>
+        <h2>Same-Checkpoint Replay Verification</h2>
       </div>
       <div class="card prose">
         <div class="replay-controls">
           <p style="margin:0;max-width:720px;">
-            Both versions reload the exact same saved checkpoint (<strong>Slot 01</strong>). Before repair, the enemy&rsquo;s steel sword <strong>slices straight through the solid wooden shield</strong> (dropping health from 100 to 38). After PlayForge repair, the shield <strong>physically blocks and deflects the blade</strong> on its outer surface under identical scene geometry and lighting.
+            Reloading the identical checkpoint (<strong>Slot 01</strong>) before and after repair: the unpatched blade clips through the solid shield, whereas the repaired build deflects the strike on the outer surface.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="replay-mode-video" class="tool-btn active">Synced Replay Video</button>
-            <button type="button" id="replay-mode-keyframe" class="tool-btn">Impact Keyframe Zoom</button>
+            <button type="button" id="replay-mode-video" class="tool-btn active">Synced Video</button>
+            <button type="button" id="replay-mode-keyframe" class="tool-btn">Impact Keyframe</button>
             <button type="button" id="replay-sync-btn" class="tool-btn">Restart Sync</button>
           </div>
         </div>
@@ -345,20 +271,20 @@
     </section>
 
     <!-- Slide 6: Quantitative & 3D Generalization Evaluation -->
-    <section id="evaluation" class="section container deck-slide" data-slide-title="Benchmarks & 3D Generalization">
+    <section id="evaluation" class="section container deck-slide" data-slide-title="Benchmarks">
       <div class="section-heading">
-        <h2>Experimental Benchmarks and 3D Generalization</h2>
+        <h2>Results</h2>
       </div>
       <div class="card prose">
         <div class="eval-tabs" role="tablist">
-          <button type="button" class="chapter-btn active" data-eval-tab="multi">Multi-Round Topology Optimization (GameCraft-Bench)</button>
-          <button type="button" class="chapter-btn" data-eval-tab="single">Single-Round Router Training &amp; Token Savings</button>
-          <button type="button" class="chapter-btn" data-eval-tab="3d">3D Iterative Refinement with GPT-6.2-Astra</button>
+          <button type="button" class="chapter-btn active" data-eval-tab="multi">Multi-Round (GameCraft-Bench)</button>
+          <button type="button" class="chapter-btn" data-eval-tab="single">Single-Round &amp; Token Traffic</button>
+          <button type="button" class="chapter-btn" data-eval-tab="3d">3D Iterative Refinement</button>
         </div>
 
         <div data-eval-panel="multi">
           <p>
-            Across all 45 tasks in GameCraft-Bench under both <strong>DeepSeek-V4.1-Flash-1017</strong> and <strong>Qwen3.8-max</strong>, PlayForge / ReWire leads on every rubric dimension, delivering the sharpest gains in <strong>Functional Visuals</strong> (+6.80 on DeepSeek and +5.85 on Qwen over the strongest baselines).
+            Evaluation across 45 tasks on GameCraft-Bench under DeepSeek-V4.1-Flash-1017 and Qwen3.8-max.
           </p>
           <div class="table-wrap">
             <table class="academic-table">
@@ -479,7 +405,7 @@
 
         <div data-eval-panel="single" hidden>
           <p>
-            Under a matched single-round budget across all 45 GameCraft-Bench tasks, <strong>PlayRoute</strong> reaches <strong>83.98</strong> overall while cutting acceptance verification call tokens by <strong>27.5%</strong> (38.6M &rarr; 27.9M) and post-playtest multimodal verification traffic by <strong>20.3%</strong> (83.7M &rarr; 66.7M).
+            Single-round comparison across 45 GameCraft-Bench tasks.
           </p>
           <div class="table-wrap">
             <table class="academic-table">
@@ -556,15 +482,12 @@
 
         <div data-eval-panel="3d" hidden>
           <p>
-            When scaling to end-to-end 3D game creation with frontier coding models such as <strong>GPT-6.2-Astra</strong>, one-pass generation still suffers from silent axis, ground-contact, and collider defects. Offloading video inspection to our 3B-active local router and guiding repairs via ReWire topology optimization concentrates frontier compute on targeted spatial and shader refinements without breaking 3D movement.
+            Progression from initial 3D build (left) to spatial repair (middle) and shader refinement (right).
           </p>
           <div class="figure-block">
             <div class="zoomable-fig" data-title="Iterative Test-Time Refinement Across 3D Game Genres">
               <img src="assets/figures/ood_cases.png" alt="Iterative 3D refinement across four 3D game tasks" loading="lazy">
             </div>
-            <p class="fig-caption">
-              <strong>Iterative test-time refinement on 3D game tasks.</strong> Progression from starting 3D build (left) to spatial/gameplay repair (middle) and PBR/volumetric shader refinement (right).
-            </p>
           </div>
         </div>
       </div>
