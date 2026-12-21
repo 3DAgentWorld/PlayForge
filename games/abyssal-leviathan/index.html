@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>
+(function(){
+  const DIRS = ["assets", "hdr", "index.html", "models", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#062a3b" />
+    <title>Abyssal Leviathan — PlayForge Live Demo</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-9ho1gWYv.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DQca0EDB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CGoSdfLL.css">
+  </head>
+  <body>
+    <canvas id="world" aria-label="Underwater expedition"></canvas>
+    <canvas id="instruments" aria-hidden="true"></canvas>
+    <div id="interface">
+      <header>
+        <div class="brand">
+          <i class="sigil"><b></b></i>
+          <div>PELAGIC<span>RESEARCH DIVISION</span></div>
+        </div>
+        <div class="header-right">
+          <span class="online"><i></i> VESSEL ONLINE</span
+          ><button id="sound" aria-label="Toggle sound">AUDIO OFF</button>
+        </div>
+      </header>
+      <section id="landing">
+        <div class="mission"><i></i> OPERATION 07 <span>/</span> ABYSSAL ZONE</div>
+        <h1>ABYSSAL<br /><em>LEVIATHAN</em></h1>
+        <p class="chinese">深海潜航</p>
+        <p class="brief">Pilot the Trident through the drowned city. Track the signal beneath the ruins.</p>
+        <button class="launch" id="launch">LAUNCH EXPEDITION <span>↗</span></button
+        ><button class="controls" id="controls">Flight controls</button>
+      </section>
+      <aside id="telemetry">
+        <div>TRIDENT <b> / </b> T–07</div>
+        <strong>03<span>84</span><small> M</small></strong
+        ><label>OPERATING DEPTH</label>
+        <div class="scale"></div>
+      </aside>
+      <footer><span>◈ &nbsp; ATLANTIS TRENCH</span><span>36° 14′ N &nbsp; / &nbsp; 025° 24′ W</span></footer>
+      <section id="flight" hidden>
+        <span id="objective" class="sr-only" role="status"></span>
+      </section>
+      <div id="dialog" hidden>
+        <div class="panel">
+          <div class="mission"><i></i> TRIDENT / FLIGHT DECK</div>
+          <h2 id="modalTitle">Flight controls</h2>
+          <dl>
+            <div>
+              <dt>Thrust / strafe</dt>
+              <dd>W A S D</dd>
+            </div>
+            <div>
+              <dt>Ascend / descend</dt>
+              <dd>Z / X</dd>
+            </div>
+            <div>
+              <dt>Lateral hydro-boost</dt>
+              <dd>SHIFT / E</dd>
+            </div>
+            <div>
+              <dt>Steer</dt>
+              <dd>MOUSE</dd>
+            </div>
+            <div>
+              <dt>Sonar sweep</dt>
+              <dd>Q</dd>
+            </div>
+            <div>
+              <dt>Fire torpedo</dt>
+              <dd>LEFT CLICK / SPACE</dd>
+            </div>
+            <div>
+              <dt>Restart dive</dt>
+              <dd>R</dd>
+            </div>
+          </dl>
+          <button id="resume" class="launch">RETURN <span>↗</span></button>
+        </div>
+      </div>
+    </div>
+    <div id="loadStatus">Descending into the trench…</div>
+
+  </body>
+</html>

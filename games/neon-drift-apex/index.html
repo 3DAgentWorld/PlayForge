@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<script>
+(function(){
+  const DIRS = ["assets", "index.html", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111115"><title>Neon Drift Apex — PlayForge Live Demo</title><link rel="icon" href="data:,">  <script type="module" crossorigin src="./assets/index-Cx7K4mGe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-COszRAI0.css">
+</head>
+<body><canvas id="world" aria-label="Three-dimensional canyon racing circuit"></canvas>
+<main id="gridMenu">
+ <header class="mast"><a class="brand" href="/" aria-label="Apex Motorsports home"><i class="emblem"><b></b><b></b><b></b></i><strong>APEX</strong><span>MOTORSPORTS</span></a>
+ <nav aria-label="Main"><button data-nav="race" class="selected">Race</button><button data-nav="evolution">Evolution</button><button data-nav="controls">Controls</button></nav>
+ <span class="status"><i></i> SYSTEM ONLINE</span></header>
+ <section class="poster">
+  <div class="scenic"></div><div class="poster-shade"></div><div class="speed-lines"></div>
+  <div class="car-stage"><div class="car-shadow"></div><img class="keycar" src="./assets/interceptor-studio.webp" alt="Cyan Interceptor GT with carbon bodywork and rear wing"></div>
+  <div class="titleblock"><div class="eyebrow"><i></i> ARCADE RACING <span>/</span> SERIES 01</div>
+   <h1>NEON<br><span>DRIFT</span><em>APEX</em></h1>
+   <div class="chinese" lang="zh">霓虹极速 <b>/</b> 裂界狂飙</div>
+   <div class="actions"><button id="launch">Start race <span>↗</span></button><button id="watch"><i class="playicon"></i> Watch showcase</button></div>
+  </div>
+  <div class="vehicle-id"><span></span><div><small>PLAYER VEHICLE &nbsp; / &nbsp; 01</small><b>Interceptor GT</b></div></div>
+  <div class="poster-index"><i></i><i></i><i></i></div>
+ </section>
+ <section class="brief"><div class="course"><canvas id="map" width="166" height="88" aria-label="Circuit map"></canvas><div><small>SELECTED CIRCUIT</small><strong>Cyber Canyon</strong></div></div>
+ <div class="brief-stat"><small>RACE DISTANCE</small><strong>03 <em>LAPS</em></strong></div>
+ <div class="brief-stat"><small>STARTING GRID</small><strong>06 <em>DRIVERS</em></strong></div>
+ <div class="brief-stat evo"><small>EVOLUTION STAGE</small><strong><i></i><span id="menuStage">Iter 03</span></strong></div></section>
+ <footer><span><i></i> ASTRA RACING DIVISION</span><button data-nav="controls"><kbd>?</kbd> Driver controls</button></footer>
+</main>
+<div id="hud" hidden><div class="hud-top"><div class="hud-brand"><i class="emblem"><b></b><b></b><b></b></i> APEX <span>/ CYBER CANYON</span></div><button id="pause" aria-label="Pause race">Ⅱ</button></div>
+<div class="race-cluster"><small>POSITION</small><strong><b id="place">06</b><em>/ 06</em></strong><div id="lap">LAP 01 / 03</div></div>
+<div class="speed"><small id="driveState">INTERCEPTOR GT</small><strong id="velocity">000</strong><span>KM/H</span><div class="tank"><i id="tank"></i></div><small>N₂O &nbsp; / &nbsp; SHIFT</small></div>
+<div id="rsiReview" lang="zh-CN"><strong id="reviewTitle"></strong><div id="reviewText"></div></div>
+<div class="hud-bottom"><span id="stageTag">ITER 03</span><span id="timer">00:00.000</span></div></div>
+<div id="dialog" hidden><section role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button id="closeDialog" aria-label="Close">×</button><p class="eyebrow"><i></i> APEX MOTORSPORTS</p><h2 id="dialogTitle"></h2><div id="dialogContent"></div></section></div>
+<div id="movie" hidden><video controls muted playsinline preload="none"></video><button id="closeMovie" aria-label="Close showcase">×</button></div>
+<div id="loadStatus" role="status"></div></body></html>
+

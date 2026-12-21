@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<script>
+(function(){
+  const DIRS = ["assets", "hdr", "index.html", "models", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banner Keep — PlayForge Live Demo</title><link rel="icon" href="data:,">
+<style>*{margin:0}body{display:grid;place-items:center;background:#090d12;overflow:hidden;height:100dvh;cursor:none}canvas{display:block;width:min(100vw,177.77778vh);height:auto}#loading{font:28px "Palatino Linotype",Georgia,serif;color:#e4c789;position:absolute;letter-spacing:6px}</style>  <script type="module" crossorigin src="./assets/index-ff7aPuwj.js"></script>
+</head>
+<body><canvas width="1920" height="1080"></canvas><div id="loading">BANNER KEEP</div></body></html>

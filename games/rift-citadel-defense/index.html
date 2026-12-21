@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<script>
+(function(){
+  const DIRS = ["assets", "hdr", "icons", "index.html", "models", "sound", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#07131e"><link rel="icon" href="data:,"><title>Rift Citadel — PlayForge Live Demo</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0a1422;color:#d6e7ea;font-family:"Segoe UI",sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hud{touch-action:none;outline:none}#loadStatus{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:600 14px "Segoe UI",sans-serif;letter-spacing:3px;text-align:center}body[data-ready="1"] #loadStatus{display:none}
+</style>  <script type="module" crossorigin src="./assets/index-c8NcxWH-.js"></script>
+</head><body><canvas id="world" aria-hidden="true"></canvas><canvas id="hud" tabindex="0" aria-label="Citadel defense tactical field. Use number keys to build, R for overdrive, WASD to pan, and click a tower to upgrade."></canvas><div id="loadStatus">DEPLOYING DEFENSE GRID</div></body></html>

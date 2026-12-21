@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<script>
+(function(){
+  const DIRS = ["aether-session.txt", "assets", "index.html", "lod", "models", "portraits", "terrain", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#101819"><title>Aether Bastion — PlayForge Live Demo</title><link rel="icon" href="data:,">  <script type="module" crossorigin src="./assets/index-ft7Q37D6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-COh_Gl5k.css">
+</head>
+<body><div id="app">
+<header class="mast"><div class="brand"><i class="crest"><b></b></i><div><strong>AETHER <span>BASTION</span></strong><small>苍穹堡垒 · 星环防线</small></div></div>
+<nav><a class="tab" href="/?mute=1&amp;mode=commander" style="text-decoration:none">Commander</a><button id="play" class="tab active"><i data-icon="field"></i>Battlefield</button><button id="film" class="tab"><i data-icon="play"></i>RSI showcase</button></nav>
+<div class="utility"><span class="online"><i></i>UPLINK ACTIVE</span><button id="help" title="Command reference" aria-label="Command reference">?</button><button id="pause" title="Pause simulation" aria-label="Pause simulation"><i data-icon="pause"></i></button><button id="full" title="Fullscreen" aria-label="Fullscreen"><i data-icon="full"></i></button></div></header>
+<main id="field"><canvas id="battlefield" aria-label="Interactive 3D canyon battlefield"></canvas>
+<div class="hud mission"><div class="eyebrow"><i class="diamond"></i> DEFENSE OPERATION</div><h1>Hold the Starline</h1><div class="brief">Defend the citadel against the swarm.</div>
+<div class="vital"><span>CITADEL INTEGRITY</span><b id="hp">100%</b></div><div class="vital-bar"><i id="hpbar"></i></div></div>
+<div class="hud telemetry"><div class="eyebrow"><i class="square"></i> RSI EVOLUTION</div><div id="stages"><button data-stage="0">00</button><button data-stage="1">01</button><button data-stage="2">02</button><button data-stage="3" class="current">03</button></div><div class="stage-name" id="stageLabel"></div><div class="stage-name" id="stageReview"></div></div>
+<div class="hud wave"><i data-icon="signal"></i><b id="wave">WAVE 01</b><span></span><time id="timer">00:00</time></div>
+<div class="hud field-stat"><i></i><b id="fps">— FPS</b><span id="population"></span></div>
+<div id="selection"></div><div id="notice" role="status"></div><div id="paused">SIMULATION PAUSED</div>
+<div id="wipeTags"><span></span><span></span></div>
+<div id="demoCaption"><h2></h2><p></p></div><button id="exitDemo">Return to command <kbd>P</kbd></button></main>
+<footer class="deck"><section class="unit-panel"><h3><i data-icon="unit"></i>LEGION CONTROL</h3><div class="unit-body"><div class="portrait"><img id="unitArt" src="./portraits/unit_titan_mech.webp" alt=""></div><div><small id="unitClass">COMMAND WALKER</small><h2 id="unitName">Titan Mech</h2><button id="all">Select legion <kbd>Shift A</kbd></button></div></div></section>
+<section class="orders"><h3><i data-icon="cross"></i>FIELD ORDERS</h3><div class="order-list">
+<button data-ability="0" title="Deploy three Titans near the cursor"><i data-icon="drop"></i><kbd>Q</kbd><b>Reinforce</b><small>Titan drop-pods</small></button>
+<button data-ability="1" title="Overcharge shields for six seconds"><i data-icon="shield"></i><kbd>E</kbd><b>Overcharge</b><small>Dome shield</small></button>
+<button data-ability="2" title="Call an orbital strike at the cursor"><i data-icon="strike"></i><kbd>R</kbd><b>Orbital strike</b><small>Rail bombardment</small></button></div></section>
+<section class="map-panel"><h3><i data-icon="radar"></i>TACTICAL MAP <span>N ↑</span></h3><canvas id="map" width="320" height="136" title="Click to reposition the camera" aria-label="Tactical minimap"></canvas></section></footer>
+<div class="help-line"><span><i></i> COMMAND CHANNEL</span><div><b>LMB</b> Select <em>/</em> <b>RMB</b> Order <em>/</em> <b>WASD</b> Pan <em>/</em> <b>SCROLL</b> Zoom</div><button id="compareBtn">Compare stages <kbd>TAB</kbd></button></div>
+</div><dialog id="guide"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div class="eyebrow">COMMAND REFERENCE</div><h2>Field manual</h2><dl>
+<dt>Left click / drag</dt><dd>Select a unit / box-select a formation</dd><dt>Right click</dt><dd>Move formation or focus fire on an enemy</dd><dt>Shift + A</dt><dd>Select the entire allied legion</dd><dt>Q / E / R</dt><dd>Drop Titans / overcharge / strike cursor</dd><dt>WASD / screen edge</dt><dd>Pan across the battlefield</dd><dt>Wheel</dt><dd>Zoom from orbit to ground level</dd><dt>1 – 4 / Tab</dt><dd>Change evolution stage / compare builds</dd><dt>P / Space</dt><dd>Play showcase / pause simulation</dd></dl></dialog>
+<div id="loading"><i class="crest"></i><strong>AETHER BASTION</strong><span>Establishing battlefield uplink…</span></div></body></html>

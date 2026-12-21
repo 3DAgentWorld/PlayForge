@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation</title>
+  <meta name="description" content="PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation. Video demonstration, live playable 3D web games, method, and evaluation.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">PlayForge</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Video Demo</a>
+        <a class="nav-cta" href="#playable-games">Play 3D Games</a>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#replay">Checkpoint Replay</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Paper Header -->
+    <section class="hero container">
+      <h1 class="paper-title">PlayForge: Test-Time Training of Multimodal Agents<br>for End-to-End Game Creation</h1>
+
+      <div class="authors">
+        <span>Qi Chai<sup>1,*</sup></span>
+        <span>Zheng Zhang<sup>1,*</sup></span>
+        <span>Yibo Gu<sup>1,4</sup></span>
+        <span>Yezhang Huang<sup>3</sup></span>
+        <span>Lu Yang<sup>2</sup></span>
+        <span>Zixun Sun<sup>2</sup></span>
+        <span><a href="https://wanghao.tech/" target="_blank" rel="noopener">Hao Wang</a><sup>1,&dagger;</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
+        <span><sup>2</sup>Tencent</span>
+        <span><sup>3</sup>Shenzhen University</span>
+        <span><sup>4</sup>Nanjing University</span>
+      </div>
+      <p class="contrib-note">* Equal contribution &nbsp;&nbsp;&nbsp; &dagger; Corresponding author</p>
+
+      <div class="action-links">
+        <a class="btn btn-primary" href="#demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Watch Demo Video
+        </a>
+        <a class="btn btn-emerald" href="#playable-games">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+          Play 10 3D Games Online
+        </a>
+        <a class="btn" href="https://github.com/3DAgentWorld/PlayForge" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+          Code Repository
+        </a>
+        <a class="btn" href="#citation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 13h6M9 17h6"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Academic Demo Video -->
+    <section id="demo" class="section container">
+      <div class="card video-card">
+        <div class="video-frame">
+          <video id="main-demo-video" controls playsinline preload="metadata" poster="assets/video/playforge-poster.jpg">
+            <source src="assets/video/playforge-demo.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="chapter-bar" role="group" aria-label="Jump to video section">
+          <span class="chapter-label">Jump to Section:</span>
+          <button type="button" class="chapter-btn active" data-seek="0">0:00 &nbsp;3D Showcase</button>
+          <button type="button" class="chapter-btn" data-seek="6.5">0:06 &nbsp;Architecture</button>
+          <button type="button" class="chapter-btn" data-seek="16.5">0:16 &nbsp;Playtesting Probe</button>
+          <button type="button" class="chapter-btn" data-seek="28.5">0:28 &nbsp;PlayRoute</button>
+          <button type="button" class="chapter-btn" data-seek="37.0">0:37 &nbsp;ReWire</button>
+          <button type="button" class="chapter-btn" data-seek="45.0">0:45 &nbsp;Checkpoint Replay</button>
+          <button type="button" class="chapter-btn" data-seek="59.5">0:59 &nbsp;Cross-Genre 3D</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Playable 3D Web Games -->
+    <section id="playable-games" class="section container">
+      <div class="section-heading">
+        <h2>Play Generated 3D Games Directly in Browser</h2>
+      </div>
+      <div class="card arcade-card">
+        <div class="arcade-toolbar">
+          <div class="active-game-info">
+            <h3 id="active-game-title">Banner Keep</h3>
+            <span id="active-game-genre" class="genre-badge">First-Person Medieval Siege</span>
+          </div>
+          <div class="arcade-actions">
+            <button type="button" id="reload-game-btn" class="tool-btn" disabled>Restart</button>
+            <button type="button" id="stop-game-btn" class="tool-btn" disabled>Unload</button>
+            <button type="button" id="fullscreen-game-btn" class="tool-btn">Fullscreen</button>
+            <a id="newtab-game-link" class="tool-btn" href="./games/banner-keep-siege/index.html" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+          </div>
+        </div>
+
+        <div id="game-stage" class="game-stage">
+          <div id="game-poster-overlay" class="game-poster-overlay" style="background-image: url('./assets/games/banner-keep-siege.jpg');">
+            <div class="poster-launch-box">
+              <h4 id="overlay-game-title">Banner Keep</h4>
+              <p id="overlay-game-desc">Featured PlayForge case study: open-world campaign map, reusable save/load checkpoints, directional longsword &amp; heater-shield parries, gatehouse boss duel, and iron portcullis winch.</p>
+              <button type="button" id="launch-game-btn" class="launch-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Launch Live 3D Game in Browser
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <span class="controls-title">Controls:</span>
+          <div id="controls-chip-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <div id="game-selector-grid" class="game-grid" role="group" aria-label="Choose a playable 3D game"></div>
+      </div>
+    </section>
+
+    <!-- Abstract & Architecture Overview -->
+    <section id="overview" class="section container">
+      <div class="section-heading">
+        <h2>Abstract and System Overview</h2>
+      </div>
+      <div class="card prose">
+        <p>
+          Large language model (LLM) agents have shown strong potential in automated game creation. However, existing methods mostly rely on prompt-driven multi-agent pipelines with frozen visual perception and fixed review orders, or static policies trained only before deployment. On an unseen game, prompt-only pipelines struggle to locate brief visual bugs in long playtest videos and often break working features during repair.
+        </p>
+        <p>
+          To overcome these limitations, we present <strong>PlayForge</strong>, an online test-time training framework for end-to-end game creation across 2D and 3D environments. Starting from a play-guided initial build and automated 3D asset pipeline, <strong>PlayRoute</strong> pairs the coding agent with a sparse MoE selector and trains lightweight router weights (<strong>0.06%</strong> of parameters) online via calibrated preference losses from agent inspection traces. <strong>ReWire</strong> then models multimodal review as a learnable directed graph, optimizing graph connections, node instructions, and local Python verification tools under dual-order gameplay replay rewards without breaking verified mechanics.
+        </p>
+
+        <div class="figure-block">
+          <div class="zoomable-fig" data-title="PlayForge Closed-Loop Test-Time Training Architecture">
+            <img src="assets/figures/playforge_pipeline.png" alt="PlayForge Architecture: World and Asset Construction, PlayRoute Router Training, and ReWire Topology Optimization" loading="lazy">
+          </div>
+          <p class="fig-caption">
+            <strong>PlayForge closed-loop architecture.</strong> Each game creation task runs as a self-contained online test-time training episode across Stage I (World and Asset Construction), Stage II (PlayRoute online 0.06% MoE router training), and Stage III (ReWire replay-rewarded review graph optimization), resetting all task-local weights before the next task begins. <em>Click any figure to enlarge.</em>
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Pipeline Stage</th>
+                <th>Core Responsibility</th>
+                <th>Trainable Representation</th>
+                <th>Online Training Signal and Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stage I: World Construction</strong></td>
+                <td>Specification, 2D/3D assets, rigged meshes, shaders, starting game</td>
+                <td>In-context project files</td>
+                <td>Automated input probe and initial playtest verification</td>
+              </tr>
+              <tr>
+                <td><strong>Stage II: PlayRoute</strong></td>
+                <td>Diagnostic frame selection from long closed-loop playtest videos</td>
+                <td>Local MoE router gates (0.06% weights)</td>
+                <td>Calibrated preference loss from agent zoom/cite traces within trust region</td>
+              </tr>
+              <tr>
+                <td><strong>Stage III: ReWire</strong></td>
+                <td>Multimodal diagnosis and targeted code or shader repair</td>
+                <td>Attributed review DAG and local Python tools</td>
+                <td>Dual-order gameplay replay reward enforcing zero feature regression</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method Modules: PlayRoute & ReWire -->
+    <section id="method" class="section container">
+      <div class="section-heading">
+        <h2>Online Test-Time Training Modules</h2>
+      </div>
+      <div class="method-grid">
+        <div class="card method-card prose">
+          <h3>Stage II: PlayRoute Online MoE Router Frame Selection</h3>
+          <p>
+            Closed-loop playtest recordings often span long navigation intervals while decisive collision or state-transition defects last less than a second. Uniform frame sampling frequently misses the defect event, whereas packing dozens of thumbnails into a single grid blurs interface text and introduces position bias. PlayRoute scores view-matched <em>detail</em>, <em>transition</em>, and <em>overview</em> candidates independently on a frozen sparse MoE vision backbone, suppresses near-duplicate frames via marginal utility stopping, and updates only <strong>0.06%</strong> internal router gate parameters online from the coding agent&rsquo;s zoom and citation traces&mdash;reducing multimodal verification token traffic by <strong>20.3%</strong>.
+          </p>
+          <div class="figure-block">
+            <div class="zoomable-fig" data-title="PlayRoute Inspection and Online Router Training Workflow">
+              <img src="assets/figures/playroute_method.png" alt="PlayRoute workflow: candidate view units, independent MoE scoring, early stopping, agent trace extraction, and trust-region router update" loading="lazy">
+            </div>
+            <p class="fig-caption">
+              <strong>PlayRoute inspection and online router update cycle.</strong> Previously viewed frames are masked before scoring candidate units under current router gates. Completed agent zoom and citation actions generate preference pairs that update router gates inside a trust region around the base initialization.
+            </p>
+          </div>
+        </div>
+
+        <div class="card method-card prose">
+          <h3>Stage III: ReWire Replay-Rewarded Review Graph Optimization</h3>
+          <p>
+            Silent spatial bugs in 3D games&mdash;such as a boss weapon collider bypassing a raised shield without throwing runtime exceptions&mdash;require cross-referencing visual frames, control inputs, and progression states rather than running isolated critics in a fixed order. ReWire models multi-agent verification as an attributed directed acyclic graph whose edges govern modality routing and whose node directives explicitly partition target defects from verified working mechanics that must be preserved. Candidate patches are accepted only when dual-order gameplay replays confirm positive improvement with zero broken features.
+          </p>
+          <div class="figure-block">
+            <div class="zoomable-fig" data-title="ReWire Replay-Rewarded Review Graph Optimization">
+              <img src="assets/figures/review_graph_revision.png" alt="ReWire graph revision workflow showing initial review graph, cross-modal rewiring from replay comparison, and revised review graph" loading="lazy">
+            </div>
+            <p class="fig-caption">
+              <strong>Replay-rewarded review graph revision in ReWire.</strong> Per-requirement replay comparisons inform the Reviser to insert cross-modal verification edges and lock previously verified mechanics into preservation guard sets before synthesizing the next targeted repair.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Same-Checkpoint Replay Verification -->
+    <section id="replay" class="section container">
+      <div class="section-heading">
+        <h2>Same-Checkpoint Replay Verification</h2>
+      </div>
+      <div class="card prose">
+        <div class="replay-controls">
+          <p style="margin:0;">
+            Replaying both the reference build and the PlayForge-refined candidate from the exact same saved checkpoint (<strong>Slot 01</strong> in <em>Banner Keep</em>) isolates the repaired boss-cleave shield collision while confirming identical scene geometry, lighting, and downstream portcullis progression.
+          </p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="replay-sync-btn" class="tool-btn">Restart Synced Replay</button>
+            <button type="button" id="replay-toggle-btn" class="tool-btn">Pause Comparison</button>
+          </div>
+        </div>
+
+        <div class="replay-pair">
+          <div class="replay-box before">
+            <div class="replay-head">
+              <strong>Before Repair (Checkpoint Slot 01)</strong>
+              <span class="status-pill bad">Shield Penetrated</span>
+            </div>
+            <video id="replay-before-video" autoplay loop muted playsinline preload="metadata">
+              <source src="assets/video/replay-before.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="replay-box after">
+            <div class="replay-head">
+              <strong>After Repair (Same Checkpoint Slot 01)</strong>
+              <span class="status-pill good">Clean Parry &amp; Portcullis Unlocked</span>
+            </div>
+            <video id="replay-after-video" autoplay loop muted playsinline preload="metadata">
+              <source src="assets/video/replay-after.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative & 3D Generalization Evaluation -->
+    <section id="evaluation" class="section container">
+      <div class="section-heading">
+        <h2>Experimental Results and 3D Generalization</h2>
+      </div>
+      <div class="card prose">
+        <div class="eval-tabs" role="tablist">
+          <button type="button" class="chapter-btn active" data-eval-tab="multi">Multi-Round Comparison (GameCraft-Bench)</button>
+          <button type="button" class="chapter-btn" data-eval-tab="single">Single-Round &amp; Token Efficiency (PlayRoute)</button>
+          <button type="button" class="chapter-btn" data-eval-tab="3d">Iterative 3D Game Refinement</button>
+        </div>
+
+        <div data-eval-panel="multi">
+          <p>
+            Across all 45 tasks in GameCraft-Bench under both <strong>DeepSeek-V4.1-Flash-1017</strong> and <strong>Qwen3.8-max</strong> backbones, PlayForge / ReWire achieves the highest score on every evaluation dimension, with the largest gains in <strong>Functional Visuals</strong> (+6.80 on DeepSeek and +5.85 on Qwen over the strongest baselines).
+          </p>
+          <div class="table-wrap">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th>Backbone</th>
+                  <th>Method</th>
+                  <th class="num">Core Mechanics &uarr;</th>
+                  <th class="num">Content Depth &uarr;</th>
+                  <th class="num">Functional Visuals &uarr;</th>
+                  <th class="num">Art &amp; Presentation &uarr;</th>
+                  <th class="num">Overall &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="6"><strong>DeepSeek-V4.1-Flash</strong></td>
+                  <td>RGC</td>
+                  <td class="num">59.68</td>
+                  <td class="num">41.32</td>
+                  <td class="num">57.82</td>
+                  <td class="num">70.43</td>
+                  <td class="num">56.74</td>
+                </tr>
+                <tr>
+                  <td>GCA</td>
+                  <td class="num">78.03</td>
+                  <td class="num">63.36</td>
+                  <td class="num">62.25</td>
+                  <td class="num">68.70</td>
+                  <td class="num">67.26</td>
+                </tr>
+                <tr>
+                  <td>HarnessPro</td>
+                  <td class="num">82.08</td>
+                  <td class="num">67.79</td>
+                  <td class="num">63.66</td>
+                  <td class="num">71.12</td>
+                  <td class="num">70.48</td>
+                </tr>
+                <tr>
+                  <td>OpenGame</td>
+                  <td class="num">81.65</td>
+                  <td class="num">63.45</td>
+                  <td class="num">65.86</td>
+                  <td class="num">79.62</td>
+                  <td class="num">72.20</td>
+                </tr>
+                <tr>
+                  <td>Claude Code</td>
+                  <td class="num">89.28</td>
+                  <td class="num">74.41</td>
+                  <td class="num">73.29</td>
+                  <td class="num">83.59</td>
+                  <td class="num">79.69</td>
+                </tr>
+                <tr class="ours-row">
+                  <td>PlayForge / ReWire (Ours)</td>
+                  <td class="num">92.97</td>
+                  <td class="num">76.84</td>
+                  <td class="num">80.09</td>
+                  <td class="num">87.13</td>
+                  <td class="num">83.35</td>
+                </tr>
+                <tr class="group-sep">
+                  <td rowspan="6"><strong>Qwen3.8-max</strong></td>
+                  <td>RGC</td>
+                  <td class="num">52.87</td>
+                  <td class="num">30.41</td>
+                  <td class="num">44.99</td>
+                  <td class="num">65.57</td>
+                  <td class="num">48.27</td>
+                </tr>
+                <tr>
+                  <td>GCA</td>
+                  <td class="num">70.57</td>
+                  <td class="num">50.11</td>
+                  <td class="num">47.72</td>
+                  <td class="num">64.23</td>
+                  <td class="num">57.76</td>
+                </tr>
+                <tr>
+                  <td>HarnessPro</td>
+                  <td class="num">69.16</td>
+                  <td class="num">57.69</td>
+                  <td class="num">55.67</td>
+                  <td class="num">63.23</td>
+                  <td class="num">61.05</td>
+                </tr>
+                <tr>
+                  <td>Claude Code</td>
+                  <td class="num">77.36</td>
+                  <td class="num">63.66</td>
+                  <td class="num">61.88</td>
+                  <td class="num">71.31</td>
+                  <td class="num">68.13</td>
+                </tr>
+                <tr>
+                  <td>OpenGame</td>
+                  <td class="num">85.73</td>
+                  <td class="num">67.43</td>
+                  <td class="num">66.52</td>
+                  <td class="num">77.35</td>
+                  <td class="num">73.51</td>
+                </tr>
+                <tr class="ours-row">
+                  <td>PlayForge / ReWire (Ours)</td>
+                  <td class="num">88.10</td>
+                  <td class="num">72.93</td>
+                  <td class="num">72.37</td>
+                  <td class="num">81.10</td>
+                  <td class="num">77.98</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-eval-panel="single" hidden>
+          <p>
+            Under a matched single-round construction budget across all 45 GameCraft-Bench tasks, <strong>PlayRoute</strong> reaches an overall score of <strong>83.98</strong> while reducing wire-level multimodal verification token traffic from 83.7M to <strong>66.7M</strong> (<strong>&minus;20.3%</strong>) compared to direct frame browsing without the online MoE selector.
+          </p>
+          <div class="table-wrap">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="num">Core Mechanics &uarr;</th>
+                  <th class="num">Content Depth &uarr;</th>
+                  <th class="num">Functional Visuals &uarr;</th>
+                  <th class="num">Art &amp; Presentation &uarr;</th>
+                  <th class="num">Overall &uarr;</th>
+                  <th class="num">Verify Traffic &darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Claude Code</td>
+                  <td class="num">76.33</td>
+                  <td class="num">62.08</td>
+                  <td class="num">59.44</td>
+                  <td class="num">72.85</td>
+                  <td class="num">67.61</td>
+                  <td class="num">&mdash;</td>
+                </tr>
+                <tr>
+                  <td>HarnessPro</td>
+                  <td class="num">78.74</td>
+                  <td class="num">61.84</td>
+                  <td class="num">73.04</td>
+                  <td class="num">79.03</td>
+                  <td class="num">72.10</td>
+                  <td class="num">&mdash;</td>
+                </tr>
+                <tr>
+                  <td>Claude Code + Video</td>
+                  <td class="num">82.53</td>
+                  <td class="num">64.98</td>
+                  <td class="num">66.73</td>
+                  <td class="num">77.37</td>
+                  <td class="num">72.23</td>
+                  <td class="num">&mdash;</td>
+                </tr>
+                <tr>
+                  <td>HoH</td>
+                  <td class="num">87.66</td>
+                  <td class="num">69.66</td>
+                  <td class="num">79.22</td>
+                  <td class="num">85.29</td>
+                  <td class="num">79.27</td>
+                  <td class="num">&mdash;</td>
+                </tr>
+                <tr>
+                  <td>PlayRoute w/o Local Selector</td>
+                  <td class="num">92.54</td>
+                  <td class="num">76.74</td>
+                  <td class="num">84.24</td>
+                  <td class="num">86.26</td>
+                  <td class="num">83.57</td>
+                  <td class="num">83.7M</td>
+                </tr>
+                <tr class="ours-row">
+                  <td>PlayRoute (Ours, 0.06% Online MoE Router)</td>
+                  <td class="num">93.46</td>
+                  <td class="num">76.65</td>
+                  <td class="num">85.09</td>
+                  <td class="num">86.73</td>
+                  <td class="num">83.98</td>
+                  <td class="num">66.7M (&minus;20.3%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-eval-panel="3d" hidden>
+          <p>
+            Pairing our automated 3D asset generation pipeline (orthographic reference generation, RMBG-2.0 soft cutout, Hunyuan3D-2 delighted mesh reconstruction, UniRig skeletal rigging, and headless Blender optimization) with online test-time training enables iterative spatial, gameplay, and shader refinement across diverse 3D genres.
+          </p>
+          <div class="figure-block">
+            <div class="zoomable-fig" data-title="Iterative Test-Time Refinement Across 3D Game Genres">
+              <img src="assets/figures/ood_cases.png" alt="Iterative 3D refinement across four 3D game tasks: starting build, spatial and gameplay repair, and shader/lighting refinement" loading="lazy">
+            </div>
+            <p class="fig-caption">
+              <strong>Iterative test-time refinement on 3D game tasks.</strong> Each row progresses from the starting 3D build (left) to spatial and gameplay repair (middle) and final PBR/volumetric shader refinement (right), preserving working 3D mechanics across rounds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX Citation -->
+    <section id="citation" class="section container">
+      <div class="section-heading">
+        <h2>Citation</h2>
+      </div>
+      <div class="card">
+        <div class="bib-header">
+          <span style="font-weight:700;color:var(--ink-dark);">BibTeX</span>
+          <button type="button" id="copy-bibtex-btn" class="tool-btn">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex"><code id="bibtex-code">@article{chai2026playforge,
+  title   = {PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation},
+  author  = {Qi Chai and Zheng Zhang and Yibo Gu and Yezhang Huang and Lu Yang and Zixun Sun and Hao Wang},
+  year    = {2026},
+  url     = {https://3dagentworld.github.io/PlayForge/}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      PlayForge Project Page &mdash; The Hong Kong University of Science and Technology (Guangzhou), Tencent, Shenzhen University, and Nanjing University.
+    </div>
+  </footer>
+
+  <dialog id="figure-lightbox" class="lightbox">
+    <div class="lightbox-bar">
+      <span id="lightbox-title">Figure Preview</span>
+      <button type="button" id="lightbox-close" class="tool-btn">Close &times;</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+</body>
+</html>

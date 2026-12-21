@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>
+(function(){
+  const DIRS = ["assets", "index.html", "performance.json"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#07121a" />
+    <title>Starfall Dogfight — PlayForge Live Demo</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='m20 2 17 31-15-8-2 8-2-8-15 8Z' fill='%236cf0dc'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-DiKr2WZr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Baa1IqUM.css">
+  </head>
+  <body>
+    <canvas id="space"></canvas>
+    <main id="deck">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 48 44" aria-hidden="true">
+            <path d="M23 1 45 37 28 28 24 42 20 28 3 37Z" fill="#a5f4ea" />
+            <path d="m24 12 5 12-5-3-5 3Z" fill="#10252e" /></svg
+          ><span>ASTRA<span class="subbrand">FLIGHT SYSTEMS</span></span>
+        </div>
+        <nav>
+          <button id="deckNav" class="selected">Flight deck</button
+          ><button id="labNav">Evolution lab</button>
+        </nav>
+        <button class="expand" id="full" aria-label="Toggle fullscreen">
+          ⛶
+        </button>
+      </header>
+      <section class="brief">
+        <div class="eyebrow"><i></i> OPERATION &nbsp;/&nbsp; 04</div>
+        <h1>STARFALL<br /><em>DOGFIGHT</em></h1>
+        <h2>星陨战翼 <b>·</b> 碎星突击</h2>
+        <p>
+          Break through the asteroid belt. Fly the trench.<br />Destroy the
+          dreadnought’s reactor.
+        </p>
+        <div class="actions">
+          <button id="intercept" class="primary" disabled>Fly intercept sortie <span>↗</span></button>
+          <button id="launch" disabled>
+            Initializing <span>↗</span></button
+          ><button id="watch" disabled>
+            <span class="playicon">→</span> RSI showcase
+          </button>
+        </div>
+      </section>
+      <div class="craft-tag">
+        <i></i><span>VF–07 <b>/</b> VALKYRIE</span>
+      </div>
+      <footer>
+        <div class="sector"><i></i> ASTEROID BELT <b>/</b> SECTOR 07</div>
+        <button id="controls">Flight controls <kbd>?</kbd></button>
+        <div class="online">
+          <i></i> <span id="status">LINKING FLIGHT SYSTEMS</span>
+        </div>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div class="hud-top">
+        <span>ASTRA &nbsp;/&nbsp; <b>VF–07</b></span
+        ><span id="mission"></span><span id="stage"></span>
+      </div>
+      <div id="reticle"></div>
+      <div id="targets"></div>
+      <div id="notice"></div>
+      <div class="hud-bot">
+        <div><small>HULL INTEGRITY</small><strong id="health"></strong></div>
+        <div><small>VELOCITY</small><strong id="speed"></strong></div>
+        <div><small>MISSILE ARRAY</small><strong id="ammo"></strong></div>
+        <button id="leave">Flight deck <kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div id="screenTitle" hidden>
+      <h3></h3>
+      <p></p>
+    </div>
+    <div id="wipeLabels" hidden>
+      <b></b><b></b>
+    </div>
+    <button id="exitFilm" hidden>Exit showcase <kbd>Esc</kbd></button>
+    <dialog id="panel">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panelContent"></div>
+    </dialog>
+
+  </body>
+</html>

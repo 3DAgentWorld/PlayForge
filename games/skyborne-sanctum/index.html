@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>
+(function(){
+  const DIRS = ["assets", "audio", "hdr", "index.html", "models", "textures"];
+  const base = new URL('.', window.location.href).href;
+  function fixUrl(u) {
+    if (typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
+    const seg = u.slice(1).split('/')[0];
+    if (DIRS.includes(seg)) return base + u.slice(1);
+    return u;
+  }
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') input = fixUrl(input);
+      else if (input instanceof Request) {
+        const nu = fixUrl(new URL(input.url).pathname);
+        if (nu !== new URL(input.url).pathname && nu.startsWith(base)) input = new Request(nu, input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    return origOpen.call(this, method, fixUrl(url), ...rest);
+  };
+  const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imgDesc && imgDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      get: imgDesc.get,
+      set: function(v) { return imgDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  const audDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  if (audDesc && audDesc.set) {
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get: audDesc.get,
+      set: function(v) { return audDesc.set.call(this, fixUrl(v)); }
+    });
+  }
+  window.Audio = new Proxy(window.Audio, {
+    construct(target, args) {
+      if (args.length > 0 && typeof args[0] === 'string') args[0] = fixUrl(args[0]);
+      return new target(...args);
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      if (document.activeElement === document.body || document.activeElement?.tagName === 'CANVAS') {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+})();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091512" />
+    <title>Skyborne Sanctum — PlayForge Live Demo</title>
+    <link rel="icon" href="data:," />
+    <script>
+      if (new URLSearchParams(location.search).has("capture"))
+        document.documentElement.className = "capture";
+    </script>
+
+    <script type="module" crossorigin src="./assets/index-D97gbY4N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0qDBPrK.css">
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Three-dimensional dragon flight world"
+    ></canvas>
+    <main id="sanctum">
+      <div class="keyart"></div>
+      <div class="shade"></div>
+      <header>
+        <a class="wordmark" href="#sanctum" aria-label="Skyborne Sanctum home"
+          ><i class="crest"></i><span>SKYBORNE<small>SANCTUM</small></span></a
+        >
+        <nav aria-label="Sanctum navigation">
+          <button class="nav current" data-panel="home">Sanctum</button
+          ><button class="nav" data-panel="atlas">Sky atlas</button
+          ><button class="nav" data-panel="controls">Flight controls</button>
+        </nav>
+        <button
+          id="sound"
+          class="sound"
+          aria-label="Enable sound"
+          aria-pressed="false"
+        >
+          <i class="audio-bars"><b></b><b></b><b></b><b></b></i
+          ><span>Sound off</span>
+        </button>
+      </header>
+      <section class="hero">
+        <div class="chapter">
+          <span class="line"></span><i class="diamond"></i> THE SUNWARD REACH
+        </div>
+        <h1>Skyborne<br /><em>Sanctum</em></h1>
+        <p class="subtitle" lang="zh-CN">深渊龙裔 <span>◆</span> 浮空圣域</p>
+        <div class="actions">
+          <button id="enter" class="gold">
+            <i class="wing"></i><span>Enter flight</span><b>↗</b></button
+          ><button id="watch" class="watch"><i></i>Watch showcase</button>
+        </div>
+      </section>
+      <footer>
+        <span class="location"><i></i> AERIE OF THE FIRST LIGHT</span
+        ><span class="rule"></span
+        ><span class="altitude">10,240 <small>M ASL</small></span>
+      </footer>
+    </main>
+    <dialog id="panel">
+      <div class="panel-top">
+        <span class="tiny">SKYBORNE SANCTUM</span
+        ><button class="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="panelContent"></div>
+    </dialog>
+    <section id="flightHud" hidden>
+      <button id="return" aria-label="Return to sanctum">Sanctum <kbd>Esc</kbd></button>
+      <output id="flightSummary" aria-label="Flight status"></output>
+      <p id="event" aria-live="polite"></p>
+    </section>
+    <div id="loadStatus" role="status"></div>
+
+  </body>
+</html>
