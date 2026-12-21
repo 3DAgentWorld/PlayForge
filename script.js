@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tile.className = "game-tile" + (idx === 0 ? " selected" : "");
     tile.innerHTML = `
       <div class="game-tile-thumb">
-        <img src="${thumbUrl(g.slug)}" alt="${g.title}" loading="lazy">
+        <img src="${thumbUrl(g.slug)}" alt="${g.title}">
       </div>
       <div class="game-tile-name">${g.title}</div>
       <div class="game-tile-genre">${g.genre}</div>
