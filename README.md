@@ -1,6 +1,6 @@
 # PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation
 
-**Zheng Zhang¹'\*, Qi Chai¹'\*, Yibo Gu¹'⁴, Yezhang Huang³, Lu Yang¹, Zixun Sun², [Hao Wang](https://wanghao.tech/)¹'†**
+**Zheng Zhang¹'\*, Qi Chai¹'\*, Yibo Gu¹'⁴, Yezhang Huang³, Lu Yang¹'², Zixun Sun², [Hao Wang](https://wanghao.tech/)¹'†**
 
 ¹ The Hong Kong University of Science and Technology (Guangzhou) &nbsp;&nbsp; ² Tencent &nbsp;&nbsp; ³ Shenzhen University &nbsp;&nbsp; ⁴ Nanjing University  
 *\* Equal contribution &nbsp;&nbsp; † Corresponding author*
