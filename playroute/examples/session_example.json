@@ -1,0 +1,51 @@
+{
+  "steps": [
+    {
+      "action": "inspect",
+      "save_as": "check_hud",
+      "video": "/path/to/playtest_v1.mp4",
+      "query": "Is the resource counter legible on the HUD?",
+      "view": "detail",
+      "start": 0.0,
+      "end": 10.0,
+      "note": "Check top-right HUD counter after initial spawn"
+    },
+    {
+      "action": "zoom",
+      "from_inspect": "check_hud",
+      "frame_index": 0,
+      "box": [0.7, 0.0, 1.0, 0.2],
+      "reason": "Magnify top-right resource counter digits"
+    },
+    {
+      "action": "inspect",
+      "save_as": "check_recruit",
+      "video": "/path/to/playtest_v1.mp4",
+      "query": "Did signing the crew add a ship to the fleet?",
+      "view": "transition",
+      "start": 5.0,
+      "end": 12.0,
+      "max_frames": 4
+    },
+    {
+      "action": "cite",
+      "from_inspect": "check_recruit",
+      "frame_indices": [0, 1]
+    },
+    {
+      "action": "inspect",
+      "save_as": "check_attack",
+      "video": "/path/to/playtest_v2.mp4",
+      "query": "Did the sword strike reduce the enemy health bar?",
+      "view": "transition",
+      "start": 2.0,
+      "end": 9.0
+    },
+    {
+      "action": "exact",
+      "video": "/path/to/playtest_v2.mp4",
+      "times": [6.25],
+      "reason": "Inspect enemy health bar immediately after hit frame"
+    }
+  ]
+}

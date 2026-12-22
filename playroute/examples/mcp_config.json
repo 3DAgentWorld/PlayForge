@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "playroute": {
+      "command": "playroute-mcp",
+      "args": [
+        "--recordings-dir",
+        "/path/to/playtest-recordings",
+        "--server-url",
+        "http://127.0.0.1:8765"
+      ]
+    }
+  }
+}

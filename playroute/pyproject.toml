@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playroute"
+version = "0.1.0"
+description = "PlayRoute: Within-Task Router Adaptation for Visual Evidence Selection in Coding Agents"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "torch>=2.5",
+    "torchvision>=0.20",
+]
+
+[project.optional-dependencies]
+model = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "transformers>=5.0",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+]
+dev = [
+    "pytest>=8.0",
+    "torch>=2.5",
+    "torchvision>=0.20",
+]
+
+[project.scripts]
+playroute = "playroute.cli:main"
+playroute-mcp = "playroute.mcp_server:main"
+playroute-server = "playroute.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -22,6 +22,43 @@ PlayForge/
 └── rewire/             # Stage I & III: Construction, attributed review DAGs & replay-rewarded topology optimization
 ```
 
+## Usage (`playroute/`)
+
+Install `playroute` and start the persistent local MoE router selector server (or expose tools via `playroute-mcp`; see [`playroute/README.md`](playroute/README.md)):
+
+```bash
+cd playroute
+pip install -e ".[model]"
+
+playroute serve \
+  --model-path /path/to/Qwen3.6-35B-A3B \
+  --layer-devices cuda:0 cuda:1 \
+  --host 127.0.0.1 \
+  --port 8765
+```
+
+Inspect a playtest recording or execute a within-task adaptation session:
+
+```bash
+playroute inspect \
+  --server-url http://127.0.0.1:8765 \
+  --video /path/to/playtest.mp4 \
+  --query "Did recruiting the crew add a ship to the fleet?" \
+  --view transition \
+  --start 5.0 \
+  --end 12.0
+
+playroute run-session \
+  --server-url http://127.0.0.1:8765 \
+  --session-file examples/session_example.json
+```
+
+Run unit tests:
+
+```bash
+cd playroute && pytest
+```
+
 ## Usage (`rewire/`)
 
 Start the local evaluation gateway and campaign controller, or execute a single task worker:
