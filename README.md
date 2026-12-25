@@ -5,6 +5,7 @@
 ¹ The Hong Kong University of Science and Technology (Guangzhou) &nbsp;&nbsp; ² Tencent &nbsp;&nbsp; ³ Shenzhen University &nbsp;&nbsp; ⁴ Nanjing University  
 *\* Equal contribution &nbsp;&nbsp; † Corresponding author*
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.40781-b31b1b?style=for-the-badge)](https://arxiv.org/abs/2612.40781)
 [![Project Page](https://img.shields.io/badge/Project_Page-Demo_%26_Playable_3D_Games-2e5aa8?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/)
 [![Play Online](https://img.shields.io/badge/Play_Online-3D_Web_Games-1c8257?style=for-the-badge)](https://3dagentworld.github.io/PlayForge/#playable-games)
 
@@ -88,10 +89,13 @@ cd rewire && python -m unittest test_graph.py test_outcome.py test_rewire.py
 ## Citation
 
 ```bibtex
-@article{zhang2026playforge,
-  title   = {PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation},
-  author  = {Zheng Zhang and Qi Chai and Yibo Gu and Yezhang Huang and Lu Yang and Zixun Sun and Hao Wang},
-  year    = {2026},
-  url     = {https://3dagentworld.github.io/PlayForge/}
+@misc{zhang2026playforgetesttimetrainingmultimodal,
+      title={PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation}, 
+      author={Zheng Zhang and Qi Chai and Yibo Gu and Yezhang Huang and Lu Yang and Zixun Sun and Hao Wang},
+      year={2026},
+      eprint={2612.40781},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.40781}, 
 }
 ```
