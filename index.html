@@ -86,8 +86,8 @@
       <section id="demo" class="section container">
         <div class="card video-card">
           <div class="video-frame">
-            <video id="main-demo-video" controls playsinline preload="metadata" poster="assets/video/playforge-poster.jpg?v=aff12">
-              <source src="assets/video/playforge-demo.mp4?v=aff12" type="video/mp4">
+            <video id="main-demo-video" controls playsinline preload="metadata" poster="assets/video/playforge-poster.jpg?v=twocases">
+              <source src="assets/video/playforge-demo.mp4?v=twocases" type="video/mp4">
               Your browser does not support HTML5 video.
             </video>
           </div>
@@ -96,11 +96,11 @@
             <button type="button" class="chapter-btn video-chapter-btn active" id="chap-0" data-seek="0">3D Showcase</button>
             <button type="button" class="chapter-btn video-chapter-btn" id="chap-1" data-seek="8.6">Core Innovations</button>
             <button type="button" class="chapter-btn video-chapter-btn" id="chap-2" data-seek="26.0">Overview</button>
-            <button type="button" class="chapter-btn video-chapter-btn" id="chap-3" data-seek="36.2">Playtesting Probe</button>
-            <button type="button" class="chapter-btn video-chapter-btn" id="chap-4" data-seek="58.1">PlayRoute: Router Training</button>
-            <button type="button" class="chapter-btn video-chapter-btn" id="chap-5" data-seek="77.0">ReWire: Topology Optimization</button>
-            <button type="button" class="chapter-btn video-chapter-btn" id="chap-6" data-seek="94.7">Same-Checkpoint Replay</button>
-            <button type="button" class="chapter-btn video-chapter-btn" id="chap-7" data-seek="114.2">Cross-Genre 3D</button>
+            <button type="button" class="chapter-btn video-chapter-btn" id="chap-3" data-seek="36.2">Case 1: Melee Probe &amp; Repair</button>
+            <button type="button" class="chapter-btn video-chapter-btn" id="chap-4" data-seek="82.7">Case 1: Replay</button>
+            <button type="button" class="chapter-btn video-chapter-btn" id="chap-5" data-seek="98.3">Case 2: RTS Bridge Probe &amp; Repair</button>
+            <button type="button" class="chapter-btn video-chapter-btn" id="chap-6" data-seek="133.1">Case 2: Bridge Replay</button>
+            <button type="button" class="chapter-btn video-chapter-btn" id="chap-7" data-seek="149.8">Cross-Genre 3D</button>
           </div>
         </div>
       </section>
@@ -210,61 +210,125 @@
       </div>
     </section>
 
-    <!-- Slide 5: Same-Checkpoint Replay Inspector -->
-    <section id="replay" class="section container deck-slide" data-slide-title="Same-Checkpoint Replay">
+    <!-- Slide 5: Dual-Case Replay Verification Inspector -->
+    <section id="replay" class="section container deck-slide" data-slide-title="Replay Verification">
       <div class="section-heading">
-        <h2>Same-Checkpoint Replay Verification</h2>
+        <h2>Controlled Replay Verification</h2>
       </div>
       <div class="card prose">
-        <div class="replay-controls">
-          <p style="margin:0;max-width:720px;">
-            Reloading the identical checkpoint (<strong>Slot 01</strong>) before and after repair: the unpatched blade clips through the solid shield, whereas the repaired build deflects the strike on the outer surface.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="replay-mode-video" class="tool-btn active">Synced Video</button>
-            <button type="button" id="replay-mode-keyframe" class="tool-btn">Impact Keyframe</button>
-            <button type="button" id="replay-sync-btn" class="tool-btn">Restart Sync</button>
+        <div class="eval-tabs" role="tablist" style="margin-bottom:14px;">
+          <button type="button" class="chapter-btn active" data-replay-case="melee">Case 1: First-Person Shield Collision</button>
+          <button type="button" class="chapter-btn" data-replay-case="rts">Case 2: 3D RTS Troop Bridge Crossing</button>
+        </div>
+
+        <!-- Case 1: First-Person Melee -->
+        <div data-replay-case-panel="melee">
+          <div class="replay-controls">
+            <p style="margin:0;max-width:720px;">
+              Reloading the identical checkpoint (<strong>Slot 01</strong>) before and after repair: the unpatched blade clips through the solid shield, whereas the repaired build deflects the strike on the outer surface.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="replay-mode-video" class="tool-btn active">Synced Video</button>
+              <button type="button" id="replay-mode-keyframe" class="tool-btn">Impact Keyframe</button>
+              <button type="button" id="replay-sync-btn" class="tool-btn">Restart Sync</button>
+            </div>
+          </div>
+
+          <div id="replay-video-pair" class="replay-pair">
+            <div class="replay-box before">
+              <div class="replay-head">
+                <strong>Before Repair (Checkpoint Slot 01)</strong>
+                <span class="status-pill bad">Sword Clips Through Solid Shield</span>
+              </div>
+              <video id="replay-before-video" autoplay loop muted playsinline preload="metadata">
+                <source src="assets/video/replay-before.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="replay-box after">
+              <div class="replay-head">
+                <strong>After Repair (Same Checkpoint Slot 01)</strong>
+                <span class="status-pill good">Blocked on Outer Shield &amp; Gate Unlocked</span>
+              </div>
+              <video id="replay-after-video" autoplay loop muted playsinline preload="metadata">
+                <source src="assets/video/replay-after.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+          <div id="replay-keyframe-pair" class="replay-pair" hidden>
+            <div class="replay-box before">
+              <div class="replay-head">
+                <strong>Impact Keyframe Before Repair (HP 100 &rarr; 38)</strong>
+                <span class="status-pill bad">3D Mesh Clipping Defect</span>
+              </div>
+              <div class="zoomable-fig" style="padding:4px;" data-title="Before Repair: Enemy Sword Clips Straight Through Solid Wooden Shield">
+                <img src="assets/figures/clipping_keyframe_before.jpg" alt="Before Repair: Enemy steel sword clips straight through solid wooden shield">
+              </div>
+            </div>
+            <div class="replay-box after">
+              <div class="replay-head">
+                <strong>Same Impact Keyframe After Repair (HP 100)</strong>
+                <span class="status-pill good">Clean Outer-Surface Deflection</span>
+              </div>
+              <div class="zoomable-fig" style="padding:4px;" data-title="After Repair: Shield Physically Blocks and Deflects Enemy Sword">
+                <img src="assets/figures/clipping_keyframe_after.jpg" alt="After Repair: Shield physically blocks and deflects enemy sword with golden sparks">
+              </div>
+            </div>
           </div>
         </div>
 
-        <div id="replay-video-pair" class="replay-pair">
-          <div class="replay-box before">
-            <div class="replay-head">
-              <strong>Before Repair (Checkpoint Slot 01)</strong>
-              <span class="status-pill bad">Sword Clips Through Solid Shield</span>
+        <!-- Case 2: 3D RTS Troop Bridge Crossing -->
+        <div data-replay-case-panel="rts" hidden>
+          <div class="replay-controls">
+            <p style="margin:0;max-width:720px;">
+              Executing the identical 12-unit RTS box-select and bridge-crossing order: unclamped steering lets flank troops float over the river while the column jams, whereas clamping the bridge corridor keeps all units in formation and preserves orbital strikes.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="rts-mode-video" class="tool-btn active">Synced Video</button>
+              <button type="button" id="rts-mode-keyframe" class="tool-btn">Bridge Keyframe</button>
+              <button type="button" id="rts-sync-btn" class="tool-btn">Restart Sync</button>
             </div>
-            <video id="replay-before-video" autoplay loop muted playsinline preload="metadata">
-              <source src="assets/video/replay-before.mp4" type="video/mp4">
-            </video>
           </div>
-          <div class="replay-box after">
-            <div class="replay-head">
-              <strong>After Repair (Same Checkpoint Slot 01)</strong>
-              <span class="status-pill good">Blocked on Outer Shield &amp; Gate Unlocked</span>
-            </div>
-            <video id="replay-after-video" autoplay loop muted playsinline preload="metadata">
-              <source src="assets/video/replay-after.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
 
-        <div id="replay-keyframe-pair" class="replay-pair" hidden>
-          <div class="replay-box before">
-            <div class="replay-head">
-              <strong>Impact Keyframe Before Repair (HP 100 &rarr; 38)</strong>
-              <span class="status-pill bad">3D Mesh Clipping Defect</span>
+          <div id="rts-video-pair" class="replay-pair">
+            <div class="replay-box before">
+              <div class="replay-head">
+                <strong>Before Repair (12-Unit Squad Order)</strong>
+                <span class="status-pill bad">Flank Troops Float Off Bridge &amp; Jam</span>
+              </div>
+              <video id="rts-before-video" autoplay loop muted playsinline preload="metadata">
+                <source src="assets/video/rts-replay-before.mp4" type="video/mp4">
+              </video>
             </div>
-            <div class="zoomable-fig" style="padding:4px;" data-title="Before Repair: Enemy Sword Clips Straight Through Solid Wooden Shield">
-              <img src="assets/figures/clipping_keyframe_before.jpg" alt="Before Repair: Enemy steel sword clips straight through solid wooden shield">
+            <div class="replay-box after">
+              <div class="replay-head">
+                <strong>After Repair (Identical Squad Order)</strong>
+                <span class="status-pill good">Ordered Bridge Crossing &amp; Orbital Strike</span>
+              </div>
+              <video id="rts-after-video" autoplay loop muted playsinline preload="metadata">
+                <source src="assets/video/rts-replay-after.mp4" type="video/mp4">
+              </video>
             </div>
           </div>
-          <div class="replay-box after">
-            <div class="replay-head">
-              <strong>Same Impact Keyframe After Repair (HP 100)</strong>
-              <span class="status-pill good">Clean Outer-Surface Deflection</span>
+
+          <div id="rts-keyframe-pair" class="replay-pair" hidden>
+            <div class="replay-box before">
+              <div class="replay-head">
+                <strong>Bridge Keyframe Before Repair</strong>
+                <span class="status-pill bad">Off-Bridge Floating &amp; Bottleneck</span>
+              </div>
+              <div class="zoomable-fig" style="padding:4px;" data-title="Before Repair: Flank Troops Walk Outside Bridge Rails and Float Over River">
+                <img src="assets/figures/rts_bridge_keyframe_before.jpg" alt="Before Repair: Flank troops walk off bridge rails and float over river">
+              </div>
             </div>
-            <div class="zoomable-fig" style="padding:4px;" data-title="After Repair: Shield Physically Blocks and Deflects Enemy Sword">
-              <img src="assets/figures/clipping_keyframe_after.jpg" alt="After Repair: Shield physically blocks and deflects enemy sword with golden sparks">
+            <div class="replay-box after">
+              <div class="replay-head">
+                <strong>Same Bridge Keyframe After Repair</strong>
+                <span class="status-pill good">Clamped Bridge Corridor</span>
+              </div>
+              <div class="zoomable-fig" style="padding:4px;" data-title="After Repair: All 12 Troops March Inside Clamped Bridge Lanes">
+                <img src="assets/figures/rts_bridge_keyframe_after.jpg" alt="After Repair: All 12 troops march cleanly inside bridge corridor">
+              </div>
             </div>
           </div>
         </div>

@@ -416,39 +416,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
   selectGame(0, false);
 
-  // 4. Same-Checkpoint Replay Video vs Impact Keyframe Inspector
-  const vidBefore = document.getElementById("replay-before-video");
-  const vidAfter = document.getElementById("replay-after-video");
-  const syncBtn = document.getElementById("replay-sync-btn");
-  const modeVideoBtn = document.getElementById("replay-mode-video");
-  const modeKeyframeBtn = document.getElementById("replay-mode-keyframe");
-  const pairVideo = document.getElementById("replay-video-pair");
-  const pairKeyframe = document.getElementById("replay-keyframe-pair");
+  // 4. Dual-Case Replay Video vs Diagnostic Keyframe Inspector
+  function bindReplayInspector(prefix) {
+    const vidB = document.getElementById(`${prefix}-before-video`);
+    const vidA = document.getElementById(`${prefix}-after-video`);
+    const sBtn = document.getElementById(`${prefix}-sync-btn`);
+    const mVidBtn = document.getElementById(`${prefix}-mode-video`);
+    const mKfBtn = document.getElementById(`${prefix}-mode-keyframe`);
+    const pVid = document.getElementById(`${prefix}-video-pair`);
+    const pKf = document.getElementById(`${prefix}-keyframe-pair`);
 
-  if (modeVideoBtn && modeKeyframeBtn && pairVideo && pairKeyframe) {
-    modeVideoBtn.addEventListener("click", () => {
-      modeVideoBtn.classList.add("active");
-      modeKeyframeBtn.classList.remove("active");
-      pairVideo.hidden = false;
-      pairKeyframe.hidden = true;
-    });
-    modeKeyframeBtn.addEventListener("click", () => {
-      modeKeyframeBtn.classList.add("active");
-      modeVideoBtn.classList.remove("active");
-      pairKeyframe.hidden = false;
-      pairVideo.hidden = true;
-    });
+    if (mVidBtn && mKfBtn && pVid && pKf) {
+      mVidBtn.addEventListener("click", () => {
+        mVidBtn.classList.add("active");
+        mKfBtn.classList.remove("active");
+        pVid.hidden = false;
+        pKf.hidden = true;
+      });
+      mKfBtn.addEventListener("click", () => {
+        mKfBtn.classList.add("active");
+        mVidBtn.classList.remove("active");
+        pKf.hidden = false;
+        pVid.hidden = true;
+      });
+    }
+
+    if (vidB && vidA && sBtn) {
+      sBtn.addEventListener("click", () => {
+        mVidBtn?.click();
+        vidB.currentTime = 0;
+        vidA.currentTime = 0;
+        vidB.play().catch(() => {});
+        vidA.play().catch(() => {});
+      });
+    }
+    return { vidB, vidA };
   }
 
-  if (vidBefore && vidAfter && syncBtn) {
-    syncBtn.addEventListener("click", () => {
-      modeVideoBtn?.click();
-      vidBefore.currentTime = 0;
-      vidAfter.currentTime = 0;
-      vidBefore.play().catch(() => {});
-      vidAfter.play().catch(() => {});
+  const meleeInsp = bindReplayInspector("replay");
+  const rtsInsp = bindReplayInspector("rts");
+
+  const replayCaseBtns = Array.from(document.querySelectorAll("[data-replay-case]"));
+  const replayCasePanels = Array.from(document.querySelectorAll("[data-replay-case-panel]"));
+  replayCaseBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.replayCase;
+      replayCaseBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      replayCasePanels.forEach((p) => { p.hidden = p.dataset.replayCasePanel !== target; });
+      const pair = target === "rts" ? rtsInsp : meleeInsp;
+      if (pair.vidB && pair.vidA) {
+        pair.vidB.currentTime = 0;
+        pair.vidA.currentTime = 0;
+        pair.vidB.play().catch(() => {});
+        pair.vidA.play().catch(() => {});
+      }
     });
-  }
+  });
 
   // 5. Evaluation Table Tabs
   const evalBtns = Array.from(document.querySelectorAll("[data-eval-tab]"));
