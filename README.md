@@ -1,4 +1,4 @@
-# PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation
+# PlayForge: Test-Time Training of Multimodal Agents for Game Creation
 
 **Zheng Zhang¹'\*, Qi Chai¹'\*, Yibo Gu¹'⁴, Yezhang Huang³, Lu Yang¹'², Zixun Sun², [Hao Wang](https://wanghao.tech/)¹'†**
 
@@ -90,7 +90,7 @@ cd rewire && python -m unittest test_graph.py test_outcome.py test_rewire.py
 
 ```bibtex
 @misc{zhang2026playforgetesttimetrainingmultimodal,
-      title={PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation}, 
+      title={PlayForge: Test-Time Training of Multimodal Agents for Game Creation}, 
       author={Zheng Zhang and Qi Chai and Yibo Gu and Yezhang Huang and Lu Yang and Zixun Sun and Hao Wang},
       year={2026},
       eprint={2612.40781},
